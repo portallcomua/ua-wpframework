@@ -1,0 +1,51 @@
+name: Deploy UA WP Framework to Hyperhost
+
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - 'archive/**'
+      - '*.md'
+      - '.github/workflows/release.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ua-wpframework-live-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy theme files
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate deployment secrets
+        shell: bash
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+        run: |
+          test -n "$DEPLOY_HOST" || (echo "Missing DEPLOY_HOST secret" && exit 1)
+          test -n "$DEPLOY_USER" || (echo "Missing DEPLOY_USER secret" && exit 1)
+          test -n "$DEPLOY_KEY" || (echo "Missing DEPLOY_SSH_KEY secret" && exit 1)
+          test -n "$DEPLOY_PATH" || (echo "Missing DEPLOY_PATH secret" && exit 1)
+
+      - name: Deploy over SSH
+        uses: easingthemes/ssh-deploy@v5.1.0
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          REMOTE_HOST: ${{ secrets.DEPLOY_HOST }}
+          REMOTE_USER: ${{ secrets.DEPLOY_USER }}
+          REMOTE_PORT: ${{ secrets.DEPLOY_PORT || 22 }}
+          TARGET: ${{ secrets.DEPLOY_PATH }}
+          SOURCE: ./
+          ARGS: '-rlgoDzvc'
+          EXCLUDE: '/.git/, /.github/, /archive/, /build/, *.zip, README.md, README.txt, CHANGELOG.md, LICENSE'
