@@ -81,7 +81,9 @@ add_filter( 'pre_set_site_transient_update_themes', 'uawpf_update_theme_transien
 
 /** Beta builds are updated manually during testing; stable channel keeps normal WP auto-updates. */
 function uawpf_enable_theme_auto_updates( $update, $item ) {
-	if ( is_object( $item ) && ! empty( $item->theme ) && get_template() === $item->theme && ! uawpf_is_testing_channel() ) { return true; }
+	if ( is_object( $item ) && ! empty( $item->theme ) && get_template() === $item->theme ) {
+		return uawpf_is_testing_channel() ? false : true;
+	}
 	return $update;
 }
 add_filter( 'auto_update_theme', 'uawpf_enable_theme_auto_updates', 10, 2 );
