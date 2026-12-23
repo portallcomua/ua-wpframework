@@ -82,7 +82,7 @@ function uawpf_starter_admin_page() {
 	<div class="wrap"><h1><?php esc_html_e( 'Starter Templates', 'ua-wpframework' ); ?></h1>
 	<p><?php esc_html_e( 'Import a compact starter site into the existing WordPress installation. Existing pages and menus are never overwritten or deleted.', 'ua-wpframework' ); ?></p>
 	<div class="uawpf-starter-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;max-width:1100px">
-	<?php foreach ( $catalog as $key => $template ) : ?><div style="background:#fff;border:1px solid #dcdcde;padding:18px;border-radius:8px"><h2><?php echo esc_html( $template['title'] ); ?></h2><p><?php echo esc_html( sprintf( __( '%d starter pages, menu and homepage setup', 'ua-wpframework' ), count( $template['pages'] ) ) ); ?></p><form method="post"><?php wp_nonce_field( 'uawpf_import_' . $key ); ?><input type="hidden" name="uawpf_starter_action" value="import"><input type="hidden" name="template" value="<?php echo esc_attr( $key ); ?>"><button class="button button-primary"><?php esc_html_e( 'Import selected template', 'ua-wpframework' ); ?></button></form></div><?php endforeach; ?>
+	<?php foreach ( $catalog as $key => $template ) : ?><div style="background:#fff;border:1px solid #dcdcde;padding:18px;border-radius:8px"><h2><?php echo esc_html( $template['title'] ); ?></h2><p><?php echo esc_html( sprintf( __( '%d starter pages, menu and homepage setup', 'ua-wpframework' ), count( $template['pages'] ) ) ); ?></p><form method="post"><?php wp_nonce_field( 'uawpf_import_' . $key ); ?><input type="hidden" name="uawpf_starter_action" value="import"><input type="hidden" name="template" value="<?php echo esc_attr( $key ); ?>"><?php if ( class_exists( 'WooCommerce' ) && in_array( $key, array( 'store', 'fashion', 'electronics', 'catalog' ), true ) ) : ?><label style="display:block;margin:10px 0"><input type="checkbox" name="import_products" value="1"> <?php esc_html_e( 'Also add 3 sample products', 'ua-wpframework' ); ?></label><?php endif; ?><button class="button button-primary"><?php esc_html_e( 'Import selected template', 'ua-wpframework' ); ?></button></form></div><?php endforeach; ?>
 	</div>
 	<?php if ( ! empty( $last['created'] ) ) : ?><hr><h2><?php esc_html_e( 'Last import', 'ua-wpframework' ); ?></h2><p><?php echo esc_html( sprintf( __( 'Created %d pages. Skipped existing content: %d.', 'ua-wpframework' ), count( $last['created'] ), absint( $last['skipped'] ) ) ); ?></p><form method="post"><?php wp_nonce_field( 'uawpf_starter_rollback' ); ?><input type="hidden" name="uawpf_starter_action" value="rollback"><button class="button"><?php esc_html_e( 'Rollback last import (remove only pages created by this importer)', 'ua-wpframework' ); ?></button></form><?php endif; ?>
 	</div><?php
@@ -94,29 +94,55 @@ function uawpf_starter_handle_import() {
 		$key = isset( $_POST['template'] ) ? sanitize_key( wp_unslash( $_POST['template'] ) ) : '';
 		check_admin_referer( 'uawpf_import_' . $key );
 		$catalog = uawpf_starter_catalog(); if ( empty( $catalog[ $key ] ) ) { return; }
-		$created = array(); $skipped = 0; $page_ids = array();
+		$created = array(); $created_products = array(); $skipped = 0; $page_ids = array();
 		foreach ( $catalog[ $key ]['pages'] as $slug => $page ) {
 			$existing = get_page_by_path( $slug, OBJECT, 'page' );
 			if ( $existing ) { $skipped++; $page_ids[ $slug ] = $existing->ID; continue; }
 			$id = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => $page[0], 'post_name' => $slug, 'post_excerpt' => $page[1], 'post_content' => wp_kses_post( $page[2] ) ), true );
 			if ( ! is_wp_error( $id ) ) { update_post_meta( $id, '_uawpf_imported_template', $key ); $created[] = (int) $id; $page_ids[ $slug ] = (int) $id; }
 		}
-		$menu_name = 'UA WP Framework — ' . $catalog[ $key ]['title']; $menu = wp_get_nav_menu_object( $menu_name ); $menu_id = $menu ? $menu->term_id : wp_create_nav_menu( $menu_name );
+		$menu_name = 'UA WP Framework — ' . $catalog[ $key ]['title']; $menu = wp_get_nav_menu_object( $menu_name ); $menu_created = ! $menu; $menu_id = $menu ? $menu->term_id : wp_create_nav_menu( $menu_name ); $menu_item_ids = array(); $old_locations = get_theme_mod( 'nav_menu_locations', array() );
 		if ( ! is_wp_error( $menu_id ) ) {
-			$items = wp_get_nav_menu_items( $menu_id ); if ( empty( $items ) ) { foreach ( $page_ids as $slug => $page_id ) { wp_update_nav_menu_item( $menu_id, 0, array( 'menu-item-title' => get_the_title( $page_id ), 'menu-item-object' => 'page', 'menu-item-object-id' => $page_id, 'menu-item-type' => 'post_type', 'menu-item-status' => 'publish' ) ); } }
+			$items = wp_get_nav_menu_items( $menu_id ); if ( empty( $items ) ) { foreach ( $page_ids as $slug => $page_id ) { $item_id = wp_update_nav_menu_item( $menu_id, 0, array( 'menu-item-title' => get_the_title( $page_id ), 'menu-item-object' => 'page', 'menu-item-object-id' => $page_id, 'menu-item-type' => 'post_type', 'menu-item-status' => 'publish' ) ); if ( ! is_wp_error( $item_id ) ) { $menu_item_ids[] = (int) $item_id; } } }
 			$locations = get_theme_mod( 'nav_menu_locations', array() ); if ( empty( $locations['primary'] ) ) { $locations['primary'] = (int) $menu_id; set_theme_mod( 'nav_menu_locations', $locations ); }
 		}
+		if ( ! empty( $_POST['import_products'] ) && class_exists( 'WooCommerce' ) && in_array( $key, array( 'store', 'fashion', 'electronics', 'catalog' ), true ) ) { $created_products = uawpf_starter_create_products( $key ); }
 		$old_front = get_option( 'show_on_front' ); $old_page = get_option( 'page_on_front' );
 		if ( isset( $page_ids['home'] ) && ( 'posts' === $old_front || ! $old_page ) ) { update_option( 'uawpf_starter_previous_front', array( 'show_on_front' => $old_front, 'page_on_front' => $old_page ) ); update_option( 'show_on_front', 'page' ); update_option( 'page_on_front', $page_ids['home'] ); }
-		update_option( 'uawpf_starter_last_import', array( 'template' => $key, 'created' => $created, 'skipped' => $skipped, 'menu_id' => is_wp_error( $menu_id ) ? 0 : (int) $menu_id, 'created_at' => time() ) );
+		update_option( 'uawpf_starter_last_import', array( 'template' => $key, 'created' => $created, 'skipped' => $skipped, 'menu_id' => is_wp_error( $menu_id ) ? 0 : (int) $menu_id, 'menu_created' => ! empty( $menu_created ), 'menu_item_ids' => $menu_item_ids, 'old_locations' => $old_locations, 'created_products' => $created_products, 'created_at' => time() ) );
 		wp_safe_redirect( add_query_arg( array( 'page' => 'uawpf-starter-templates', 'imported' => count( $created ) ), admin_url( 'themes.php' ) ) ); exit;
 	}
 	if ( 'rollback' === $action ) {
 		check_admin_referer( 'uawpf_starter_rollback' ); $last = get_option( 'uawpf_starter_last_import', array() );
 		foreach ( (array) ( $last['created'] ?? array() ) as $id ) { if ( get_post_meta( $id, '_uawpf_imported_template', true ) === ( $last['template'] ?? '' ) ) { wp_delete_post( $id, true ); } }
+		foreach ( (array) ( $last['created_products'] ?? array() ) as $id ) { if ( get_post_meta( $id, '_uawpf_imported_template', true ) === ( $last['template'] ?? '' ) ) { wp_delete_post( $id, true ); } }
+		$menu_id = absint( $last['menu_id'] ?? 0 );
+		if ( $menu_id && ! empty( $last['menu_created'] ) ) {
+			$current_items = wp_get_nav_menu_items( $menu_id ); $current_ids = array_map( 'intval', wp_list_pluck( (array) $current_items, 'ID' ) ); $expected_ids = array_map( 'intval', (array) ( $last['menu_item_ids'] ?? array() ) ); sort( $current_ids ); sort( $expected_ids );
+			if ( $current_ids === $expected_ids ) { wp_delete_nav_menu( $menu_id ); }
+		}
+		$current_locations = get_theme_mod( 'nav_menu_locations', array() ); $old_locations = (array) ( $last['old_locations'] ?? array() );
+		if ( $menu_id && isset( $current_locations['primary'] ) && (int) $current_locations['primary'] === $menu_id ) { $current_locations['primary'] = absint( $old_locations['primary'] ?? 0 ); set_theme_mod( 'nav_menu_locations', $current_locations ); }
 		$previous = get_option( 'uawpf_starter_previous_front', array() ); if ( $previous ) { update_option( 'show_on_front', $previous['show_on_front'] ); update_option( 'page_on_front', $previous['page_on_front'] ); delete_option( 'uawpf_starter_previous_front' ); }
 		delete_option( 'uawpf_starter_last_import' );
 		wp_safe_redirect( admin_url( 'themes.php?page=uawpf-starter-templates&rolled_back=1' ) ); exit;
 	}
 }
 add_action( 'admin_init', 'uawpf_starter_handle_import' );
+
+/** Add a very small optional product sample set only when WooCommerce is active. */
+function uawpf_starter_create_products( $template ) {
+	if ( ! class_exists( 'WooCommerce' ) || ! class_exists( 'WC_Product_Simple' ) ) { return array(); }
+	$ids = array();
+	$names = array( 'Demo product — Starter', 'Demo product — Popular', 'Demo product — New' );
+	foreach ( $names as $index => $name ) {
+		$id = wp_insert_post( array( 'post_type' => 'product', 'post_status' => 'publish', 'post_title' => $name, 'post_content' => __( 'Sample product created by the UA WP Framework demo importer. Replace or delete it when preparing your real catalog.', 'ua-wpframework' ) ), true );
+		if ( is_wp_error( $id ) ) { continue; }
+		wp_set_object_terms( $id, 'simple', 'product_type' );
+		update_post_meta( $id, '_regular_price', (string) ( 19 + $index * 10 ) );
+		update_post_meta( $id, '_price', (string) ( 19 + $index * 10 ) );
+		update_post_meta( $id, '_uawpf_imported_template', $template );
+		$ids[] = (int) $id;
+	}
+	return $ids;
+}
