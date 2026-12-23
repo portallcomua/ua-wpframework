@@ -438,3 +438,6 @@ msgstr "Створено сторінок: %d, товарів: %d. Пропущ�
 
 msgid "Rollback last import (remove only items created by this importer)"
 msgstr "Скасувати останній імпорт (видалити лише елементи, створені імпортером)"
+
+msgid "Unlock the primary color before applying the logo color."
+msgstr "Розблокуйте основний колір перед застосуванням кольору логотипа."
