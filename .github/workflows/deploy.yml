@@ -18,13 +18,33 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
-    name: Deploy theme files
+  validate:
+    name: PHP and JavaScript checks
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          tools: none
+      - name: Check PHP syntax
+        run: find . -type f -name '*.php' -not -path './archive/*' -print0 | xargs -0 -n1 php -l
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check JavaScript syntax
+        run: find assets/js -type f -name '*.js' -print0 | xargs -0 -n1 node --check
 
+  deploy:
+    name: Deploy theme files
+    needs: validate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
       - name: Validate deployment secrets
         shell: bash
         env:
@@ -37,7 +57,6 @@ jobs:
           test -n "$DEPLOY_USER" || (echo "Missing DEPLOY_USER secret" && exit 1)
           test -n "$DEPLOY_KEY" || (echo "Missing DEPLOY_SSH_KEY secret" && exit 1)
           test -n "$DEPLOY_PATH" || (echo "Missing DEPLOY_PATH secret" && exit 1)
-
       - name: Deploy over SSH
         uses: easingthemes/ssh-deploy@v5.1.0
         env:
