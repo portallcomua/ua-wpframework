@@ -144,3 +144,297 @@ msgstr ""
 
 msgid "Without <style> tags."
 msgstr ""
+
+msgid "Header & Menu"
+msgstr ""
+
+msgid "Layout Builder"
+msgstr ""
+
+msgid "Presets & Typography"
+msgstr ""
+
+msgid "Blog"
+msgstr ""
+
+msgid "Advanced"
+msgstr ""
+
+msgid "Import / Export"
+msgstr ""
+
+msgid "A lightweight site framework — configure your theme without a page builder."
+msgstr ""
+
+msgid "Settings saved."
+msgstr ""
+
+msgid "Settings imported."
+msgstr ""
+
+msgid "Invalid JSON file."
+msgstr ""
+
+msgid "Export settings"
+msgstr ""
+
+msgid "Copy this JSON and keep it as a backup or use it on another site."
+msgstr ""
+
+msgid "Import settings"
+msgstr ""
+
+msgid "Paste the exported JSON here"
+msgstr ""
+
+msgid "Import configuration"
+msgstr ""
+
+msgid "Visual Layout Builder"
+msgstr ""
+
+msgid "Create widget rows above or below the header, content and footer. Add columns and assign widgets from Appearance → Widgets."
+msgstr ""
+
+msgid "＋ Add row"
+msgstr ""
+
+msgid "Each column width uses a 12-column grid. Responsive hide options are available per column."
+msgstr ""
+
+msgid "Container width (px)"
+msgstr ""
+
+msgid "Boxed site layout"
+msgstr ""
+
+msgid "Smooth scrolling"
+msgstr ""
+
+msgid "Back to top button"
+msgstr ""
+
+msgid "Transparent header on front page"
+msgstr ""
+
+msgid "Mobile menu type"
+msgstr ""
+
+msgid "Mobile breakpoint (px)"
+msgstr ""
+
+msgid "Search in mobile panel"
+msgstr ""
+
+msgid "Social links in mobile panel"
+msgstr ""
+
+msgid "Enable Mega Menu options"
+msgstr ""
+
+msgid "Mega menu max width (px)"
+msgstr ""
+
+msgid "Mega menu default columns"
+msgstr ""
+
+msgid "Color preset"
+msgstr ""
+
+msgid "Body font"
+msgstr ""
+
+msgid "Heading font"
+msgstr ""
+
+msgid "Base font size (px)"
+msgstr ""
+
+msgid "Line height"
+msgstr ""
+
+msgid "Blog layout"
+msgstr ""
+
+msgid "Grid columns"
+msgstr ""
+
+msgid "Show featured images"
+msgstr ""
+
+msgid "Show post meta"
+msgstr ""
+
+msgid "Lazy-load background images"
+msgstr ""
+
+msgid "Enable lightweight page preloader"
+msgstr ""
+
+msgid "Custom JavaScript"
+msgstr ""
+
+msgid "Code inside HEAD"
+msgstr ""
+
+msgid "Code before closing BODY"
+msgstr ""
+
+msgid "CSS is output on the front end."
+msgstr ""
+
+msgid "JavaScript is output in the footer. Add code only from trusted sources."
+msgstr ""
+
+msgid "Use only trusted verification or analytics snippets."
+msgstr ""
+
+msgid "Add code only from trusted sources."
+msgstr ""
+
+msgid "Save UA WP Framework settings"
+msgstr ""
+
+msgid "Override default layout for this page/post"
+msgstr ""
+
+msgid "Back to top"
+msgstr ""
+
+msgid "Smart Color System"
+msgstr ""
+
+msgid "Choose a palette or set every design token manually. Manual values are preserved when the primary color changes."
+msgstr ""
+
+msgid "Palette"
+msgstr ""
+
+msgid "Custom"
+msgstr ""
+
+msgid "Primary"
+msgstr ""
+
+msgid "Accent"
+msgstr ""
+
+msgid "Secondary"
+msgstr ""
+
+msgid "Text"
+msgstr ""
+
+msgid "Muted text"
+msgstr ""
+
+msgid "Background"
+msgstr ""
+
+msgid "Surface"
+msgstr ""
+
+msgid "Border"
+msgstr ""
+
+msgid "Lock manual value"
+msgstr ""
+
+msgid "Recalculate unlocked colors"
+msgstr ""
+
+msgid "Use logo dominant color"
+msgstr ""
+
+msgid "Live preview"
+msgstr ""
+
+msgid "Your website design"
+msgstr ""
+
+msgid "Preview of headings, text, links and buttons with the selected palette."
+msgstr ""
+
+msgid "Primary button"
+msgstr ""
+
+msgid "Example link"
+msgstr ""
+
+msgid "Save colors"
+msgstr ""
+
+msgid "Set a logo first and ensure the server supports GD image processing."
+msgstr ""
+
+msgid "The logo format could not be read."
+msgstr ""
+
+msgid "No usable dominant color was found."
+msgstr ""
+
+msgid "Permission check failed."
+msgstr ""
+
+msgid "Starter Templates"
+msgstr ""
+
+msgid "Import a compact starter site into the existing WordPress installation. Existing pages and menus are never overwritten or deleted."
+msgstr ""
+
+msgid "Import selected template"
+msgstr ""
+
+msgid "Also add 3 sample products"
+msgstr ""
+
+msgid "Rollback last import (remove only pages created by this importer)"
+msgstr ""
+
+msgid "Sample product created by the UA WP Framework demo importer. Replace or delete it when preparing your real catalog."
+msgstr ""
+
+msgid "Business & Services"
+msgstr ""
+
+msgid "SaaS / Product"
+msgstr ""
+
+msgid "Promotional Landing"
+msgstr ""
+
+msgid "News / Media"
+msgstr ""
+
+msgid "Magazine / Blog"
+msgstr ""
+
+msgid "WooCommerce — Universal"
+msgstr ""
+
+msgid "WooCommerce — Fashion"
+msgstr ""
+
+msgid "WooCommerce — Electronics"
+msgstr ""
+
+msgid "WooCommerce — Catalog"
+msgstr ""
+
+msgid "Select import components"
+msgstr ""
+
+msgid "Pages"
+msgstr ""
+
+msgid "Create and assign starter menu if no primary menu is assigned"
+msgstr ""
+
+msgid "Set imported Home page as front page when no static homepage exists"
+msgstr ""
+
+msgid "Created %d pages and %d products. Skipped existing pages: %d."
+msgstr ""
+
+msgid "Rollback last import (remove only items created by this importer)"
+msgstr ""
