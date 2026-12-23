@@ -1,6 +1,8 @@
 name: Build release
 on:
   push:
+    branches:
+      - 'v*'
     tags:
       - 'v*'
       - '[0-9]*'
@@ -53,4 +55,6 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: build/ua-wpframework.zip
+          tag_name: ${{ github.ref_name }}
+          target_commitish: ${{ github.sha }}
           prerelease: ${{ contains(github.ref_name, '-beta') || contains(github.ref_name, '-rc') }}
