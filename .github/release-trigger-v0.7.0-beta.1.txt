@@ -1,0 +1,1 @@
+Trigger isolated UA WP Framework beta release build from the validated 0.7.0-beta.1 source commit.
