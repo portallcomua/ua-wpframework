@@ -1,0 +1,1 @@
+Trigger isolated UA WP Framework beta.2 release build.
