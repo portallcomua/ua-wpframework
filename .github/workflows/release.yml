@@ -1,6 +1,8 @@
 name: Build release
 on:
   push:
+    branches:
+      - 'v*-beta.*'
     tags:
       - 'v*'
       - '[0-9]*'

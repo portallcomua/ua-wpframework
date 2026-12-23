@@ -14,9 +14,12 @@ function uawpf_is_testing_channel() {
 }
 
 /** Retrieve the latest release from the channel matching this installed build. */
-function uawpf_github_release() {
+function uawpf_github_release( $force_refresh = false ) {
 	$testing = uawpf_is_testing_channel();
 	$cache_key = $testing ? 'uawpf_github_release_beta' : 'uawpf_github_release_stable';
+	if ( $force_refresh ) {
+		delete_site_transient( $cache_key );
+	}
 	$cached = get_site_transient( $cache_key );
 	if ( false !== $cached ) { return is_array( $cached ) ? $cached : array(); }
 
@@ -63,13 +66,13 @@ function uawpf_github_release() {
 		'notes' => ! empty( $data['body'] ) ? wp_kses_post( $data['body'] ) : '',
 		'channel' => $testing ? 'beta' : 'stable',
 	);
-	set_site_transient( $cache_key, $release, 2 * 2 * MINUTE_IN_SECONDS );
+	set_site_transient( $cache_key, $release, 5 * MINUTE_IN_SECONDS );
 	return $release;
 }
 
 function uawpf_update_theme_transient( $transient ) {
 	if ( ! is_object( $transient ) || empty( $transient->checked ) ) { return $transient; }
-	$release = uawpf_github_release();
+	$release = uawpf_github_release( true );
 	if ( empty( $release['version'] ) || version_compare( $release['version'], UAF_VERSION, '<=' ) ) { return $transient; }
 	$stylesheet = get_template();
 	$transient->response[ $stylesheet ] = array(
