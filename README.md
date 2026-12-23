@@ -2,9 +2,19 @@
 
 A modular WordPress theme framework by [portallcomua](https://github.com/portallcomua).
 
-## Current source version
+## Current development version
 
-0.5.1 — maintenance and deployment foundation. This is not yet a production-certified Helix-equivalent release.
+0.6.0 — WooCommerce integration test build. This branch is intended for staging validation and is not yet a production-certified release.
+
+## WooCommerce integration
+
+When WooCommerce is active, the theme adds:
+- Responsive product archive grid and improved single-product presentation.
+- Header cart link with item count, subtotal and AJAX fragment updates.
+- Customizer controls for product columns, cart visibility and product-card shadow.
+- Native WooCommerce templates and action hooks are retained for compatibility with payment, shipping and catalog extensions.
+
+WooCommerce remains a required plugin for store functionality; the theme does not replace its order, checkout, payment or shipping engine.
 
 ## Existing modules
 
@@ -12,7 +22,7 @@ A modular WordPress theme framework by [portallcomua](https://github.com/portall
 - Theme settings panel with responsive widget layout rows, typography and color presets.
 - Visual Builder prototype for header, content and footer zones.
 - GitHub Releases updater and release ZIP workflow.
-- Ukrainian translation catalog; English is the source-language fallback. WordPress loads translations according to the site's active language.
+- Ukrainian translation catalog; English is the source-language fallback.
 
 ## Development and deployment
 
@@ -20,4 +30,4 @@ See [DEPLOY.md](DEPLOY.md) for live deployment setup. Live deployment requires S
 
 ## Important
 
-The existing Visual Builder is an early implementation, not a complete page builder. Full Helix-style layout, header/footer templates, conditional display, preset library, import/export, accessibility and cross-version testing remain development work.
+The existing Visual Builder is an early implementation, not a complete page builder. Full Helix-style layout, header/footer templates, conditional display, Starter Templates, safe Demo Importer, Smart Color System, accessibility and cross-version testing remain development work.
