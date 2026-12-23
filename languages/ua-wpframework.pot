@@ -1,0 +1,146 @@
+msgid ""
+msgstr "Project-Id-Version: UA WP Framework 0.2.0\\n\nContent-Type: text/plain; charset=UTF-8\\n"
+
+msgid "Accent color"
+msgstr ""
+
+msgid "Additional code"
+msgstr ""
+
+msgid "All core theme settings in one place."
+msgstr ""
+
+msgid "Before footer"
+msgstr ""
+
+msgid "Blog excerpt length"
+msgstr ""
+
+msgid "Boxed layout"
+msgstr ""
+
+msgid "Button link"
+msgstr ""
+
+msgid "Button text"
+msgstr ""
+
+msgid "Centered logo, menu below"
+msgstr ""
+
+msgid "Check the address or use search."
+msgstr ""
+
+msgid "Container width, px"
+msgstr ""
+
+msgid "Copyright text"
+msgstr ""
+
+msgid "Custom CSS"
+msgstr ""
+
+msgid "Default layout"
+msgstr ""
+
+msgid "Footer"
+msgstr ""
+
+msgid "Footer 1"
+msgstr ""
+
+msgid "Footer 2"
+msgstr ""
+
+msgid "Footer 3"
+msgstr ""
+
+msgid "Footer 4"
+msgstr ""
+
+msgid "Footer menu"
+msgstr ""
+
+msgid "Full width"
+msgstr ""
+
+msgid "General"
+msgstr ""
+
+msgid "Header and menu"
+msgstr ""
+
+msgid "Header layout"
+msgstr ""
+
+msgid "Header phone"
+msgstr ""
+
+msgid "Left sidebar"
+msgstr ""
+
+msgid "Lightweight universal WordPress framework."
+msgstr ""
+
+msgid "Logo left, menu right"
+msgstr ""
+
+msgid "Main menu"
+msgstr ""
+
+msgid "Menu left, logo right"
+msgstr ""
+
+msgid "Nothing found"
+msgstr ""
+
+msgid "Number of columns"
+msgstr ""
+
+msgid "Open menu"
+msgstr ""
+
+msgid "Page layout"
+msgstr ""
+
+msgid "Page not found"
+msgstr ""
+
+msgid "Position below header"
+msgstr ""
+
+msgid "Primary color"
+msgstr ""
+
+msgid "Read more"
+msgstr ""
+
+msgid "Right sidebar"
+msgstr ""
+
+msgid "Search results for: %s"
+msgstr ""
+
+msgid "Show top bar"
+msgstr ""
+
+msgid "Skip to content"
+msgstr ""
+
+msgid "Sticky header"
+msgstr ""
+
+msgid "Top bar — left"
+msgstr ""
+
+msgid "Top bar — right"
+msgstr ""
+
+msgid "Try another search or return to the home page."
+msgstr ""
+
+msgid "Two sidebars"
+msgstr ""
+
+msgid "Without <style> tags."
+msgstr ""
