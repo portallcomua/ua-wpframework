@@ -1,17 +1,13 @@
 <?php
 /**
- * WooCommerce wrapper.
+ * WooCommerce page template.
+ *
+ * The WooCommerce integration module supplies the content wrappers through
+ * the standard WooCommerce hooks, preserving extension compatibility.
  *
  * @package UA_Framework
  */
 
 get_header();
-?>
-<div class="uaf-container uaf-content-grid">
-	<?php get_sidebar( 'left' ); ?>
-	<main id="primary" class="site-main uaf-woocommerce-main">
-		<?php woocommerce_content(); ?>
-	</main>
-	<?php get_sidebar( 'right' ); ?>
-</div>
-<?php get_footer(); ?>
+woocommerce_content();
+get_footer();

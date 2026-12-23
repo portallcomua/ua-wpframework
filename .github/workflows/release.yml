@@ -1,9 +1,14 @@
 name: Build release
 on:
   push:
+    branches:
+      - 'v*-beta*'
+      - 'v*-rc*'
     tags:
       - 'v*'
       - '[0-9]*'
+      - '!*-beta*'
+      - '!*-rc*'
 
 permissions:
   contents: write
@@ -25,7 +30,8 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y gettext
-          msgfmt --check -o /tmp/ua-wpframework-uk.mo languages/uk_UA.po
+          msgfmt --check -o /tmp/ua-wpframework-uk.mo languages/uk.po
+          msgfmt --check -o /tmp/ua-wpframework-uk_UA.mo languages/uk_UA.po
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
@@ -42,6 +48,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y gettext
+          msgfmt --check -o languages/uk.mo languages/uk.po
           msgfmt --check -o languages/uk_UA.mo languages/uk_UA.po
       - name: Build theme ZIP
         run: |
@@ -53,3 +60,6 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: build/ua-wpframework.zip
+          tag_name: ${{ github.ref_name }}
+          target_commitish: ${{ github.sha }}
+          prerelease: ${{ contains(github.ref_name, '-beta') || contains(github.ref_name, '-rc') }}

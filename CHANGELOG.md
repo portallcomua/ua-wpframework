@@ -1,5 +1,32 @@
 # Changelog
 
+## 0.7.0-beta.4 (logo color and update verification build)
+- Fixed logo color quantization for bright RGB channels and protected manually locked primary colors.
+
+## 0.7.0-beta.3 (locale and update verification build)
+- Compiled and validated both uk and uk_UA translation catalogs for WordPress locale compatibility.
+
+## 0.7.0-beta.2 (update-path verification build)
+- Version-only follow-up release used to verify WordPress beta-channel Update Now from beta.1.
+
+## 0.7.0-beta.1 (test build — not production certified)
+- Added Smart Color System with preset palettes, per-token color controls, manual locks, derived design tokens and dominant-color sampling from the configured logo when GD is available.
+- Added Starter Templates catalog for business, SaaS/product, portfolio, promotional, news/media, magazine/blog and WooCommerce store layouts.
+- Added safe, repeatable Demo Importer: missing pages only, existing pages are preserved, starter navigation is created without replacing an assigned menu, and optional WooCommerce sample products are available only when WooCommerce is active.
+- Added rollback for importer-created pages and products, restoration of front-page/menu assignment, and guarded removal of an unchanged generated menu.
+- Kept existing Customizer, layout, widgets and Visual Builder source in place.
+- Added a separate beta update channel: beta builds see only GitHub prereleases and require manual updates; stable sites continue to see stable releases only.
+- Removed the unused BizMoney auto-deploy workflow from the test branch; no deployment is run.
+- Bumped theme metadata to 0.7.0.
+
+## 0.6.0 (testing branch)
+- Added a dedicated WooCommerce integration module with storefront-specific styles.
+- Added responsive product grids, product detail layout, cart header link and AJAX cart fragments.
+- Added Customizer controls for product columns, header cart visibility and product card shadow.
+- Preserved native WooCommerce templates and hooks for extension compatibility.
+- Fixed duplicate before-footer action and made the header layout setting effective.
+- Added CI validation for PHP, JavaScript and translation catalogs.
+
 ## 0.5.1
 - Corrected theme version metadata and removed the duplicate Visual Builder include.
 - Hardened the GitHub Releases updater and enabled WordPress background auto-updates for this theme.

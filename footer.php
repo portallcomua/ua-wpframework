@@ -6,7 +6,6 @@
  */
 ?>
 	<?php do_action( 'uawpf_before_footer' ); ?>
-	<?php do_action( 'uawpf_before_footer' ); ?>
 	<?php if ( is_active_sidebar( 'uaf-before-footer' ) ) : ?>
 		<section class="uaf-before-footer">
 			<div class="uaf-container"><?php dynamic_sidebar( 'uaf-before-footer' ); ?></div>

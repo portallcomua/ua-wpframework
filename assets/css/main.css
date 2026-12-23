@@ -286,3 +286,6 @@ button, .uaf-button, input[type="submit"], .button, .wp-element-button {
 .uaf-layout-full-width .uaf-content-grid{grid-template-columns:minmax(0,1fr)!important}.uaf-layout-full-width .sidebar-left,.uaf-layout-full-width .sidebar-right{display:none!important}.uaf-layout-left-sidebar .sidebar-right{display:none}.uaf-layout-right-sidebar .sidebar-left{display:none}.uawpf-blog-grid{--uaf-blog-columns:2}
 
 .uawpf-layout-row.is-full>.uaf-container{width:100%;max-width:none;padding-inline:24px}
+
+/* Accessible foregrounds for framework controls, derived from the selected palette. */
+.uaf-button,.wp-block-button__link,button[type="submit"],input[type="submit"],.woocommerce a.button,.woocommerce button.button,.woocommerce input.button,.woocommerce #respond input#submit{color:var(--uaf-primary-contrast,#fff)}

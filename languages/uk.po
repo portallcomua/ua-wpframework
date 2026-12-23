@@ -1,5 +1,5 @@
 msgid ""
-msgstr "Project-Id-Version: UA WP Framework 0.5.1\nReport-Msgid-Bugs-To: https://github.com/portallcomua/ua-wpframework/issues\nPOT-Creation-Date: 2026-12-23 00:00+0000\nPO-Revision-Date: 2026-12-23 00:00+0000\nLanguage: uk\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+msgstr "Project-Id-Version: UA WP Framework 0.7.0-beta.3\nReport-Msgid-Bugs-To: https://github.com/portallcomua/ua-wpframework/issues\nPOT-Creation-Date: 2026-12-23 00:00+0000\nPO-Revision-Date: 2026-12-23 00:00+0000\nLanguage: uk\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
 msgid "Accent color"
 msgstr "Акцентний колір"
@@ -300,3 +300,144 @@ msgstr "Перевизначити макет для цієї сторінки/�
 
 msgid "Back to top"
 msgstr "Нагору"
+
+msgid "Smart Color System"
+msgstr "Розумна система кольорів"
+
+msgid "Choose a palette or set every design token manually. Manual values are preserved when the primary color changes."
+msgstr "Оберіть палітру або налаштуйте кожен колір вручну. Зафіксовані вручну значення зберігаються під час зміни основного кольору."
+
+msgid "Palette"
+msgstr "Палітра"
+
+msgid "Custom"
+msgstr "Власна"
+
+msgid "Primary"
+msgstr "Основний"
+
+msgid "Accent"
+msgstr "Акцентний"
+
+msgid "Secondary"
+msgstr "Додатковий"
+
+msgid "Text"
+msgstr "Текст"
+
+msgid "Muted text"
+msgstr "Приглушений текст"
+
+msgid "Background"
+msgstr "Тло"
+
+msgid "Surface"
+msgstr "Поверхня"
+
+msgid "Border"
+msgstr "Межа"
+
+msgid "Lock manual value"
+msgstr "Зафіксувати ручне значення"
+
+msgid "Recalculate unlocked colors"
+msgstr "Перерахувати незакріплені кольори"
+
+msgid "Use logo dominant color"
+msgstr "Визначити основний колір логотипа"
+
+msgid "Live preview"
+msgstr "Попередній перегляд"
+
+msgid "Your website design"
+msgstr "Дизайн вашого сайту"
+
+msgid "Preview of headings, text, links and buttons with the selected palette."
+msgstr "Приклад заголовків, тексту, посилань і кнопок із вибраною палітрою."
+
+msgid "Primary button"
+msgstr "Основна кнопка"
+
+msgid "Example link"
+msgstr "Приклад посилання"
+
+msgid "Save colors"
+msgstr "Зберегти кольори"
+
+msgid "Set a logo first and ensure the server supports GD image processing."
+msgstr "Спочатку встановіть логотип і переконайтеся, що сервер підтримує обробку зображень GD."
+
+msgid "The logo format could not be read."
+msgstr "Не вдалося прочитати формат логотипа."
+
+msgid "No usable dominant color was found."
+msgstr "Не вдалося визначити придатний домінантний колір."
+
+msgid "Permission check failed."
+msgstr "Перевірку дозволів не пройдено."
+
+msgid "Starter Templates"
+msgstr "Стартові шаблони"
+
+msgid "Import a compact starter site into the existing WordPress installation. Existing pages and menus are never overwritten or deleted."
+msgstr "Імпортуйте базовий сайт у наявний WordPress. Існуючі сторінки та меню не перезаписуються і не видаляються."
+
+msgid "Import selected template"
+msgstr "Імпортувати вибраний шаблон"
+
+msgid "Also add 3 sample products"
+msgstr "Також додати 3 демонстраційні товари"
+
+msgid "Rollback last import (remove only pages created by this importer)"
+msgstr "Скасувати останній імпорт (видалити лише сторінки, створені імпортером)"
+
+msgid "Sample product created by the UA WP Framework demo importer. Replace or delete it when preparing your real catalog."
+msgstr "Демонстраційний товар, створений імпортером UA WP Framework. Замініть або видаліть його під час підготовки реального каталогу."
+
+msgid "Business & Services"
+msgstr "Бізнес і послуги"
+
+msgid "SaaS / Product"
+msgstr "SaaS / Продукт"
+
+msgid "Promotional Landing"
+msgstr "Промо-лендинг"
+
+msgid "News / Media"
+msgstr "Новини / Медіа"
+
+msgid "Magazine / Blog"
+msgstr "Журнал / Блог"
+
+msgid "WooCommerce — Universal"
+msgstr "WooCommerce — Універсальний"
+
+msgid "WooCommerce — Fashion"
+msgstr "WooCommerce — Мода"
+
+msgid "WooCommerce — Electronics"
+msgstr "WooCommerce — Електроніка"
+
+msgid "WooCommerce — Catalog"
+msgstr "WooCommerce — Каталог"
+
+msgid "Select import components"
+msgstr "Оберіть складові для імпорту"
+
+msgid "Pages"
+msgstr "Сторінки"
+
+msgid "Create and assign starter menu if no primary menu is assigned"
+msgstr "Створити й призначити стартове меню, якщо основне меню ще не призначене"
+
+msgid "Set imported Home page as front page when no static homepage exists"
+msgstr "Зробити імпортовану головну сторінку стартовою, якщо статична головна ще не налаштована"
+
+msgid "Created %d pages and %d products. Skipped existing pages: %d."
+msgstr "Створено сторінок: %d, товарів: %d. Пропущено наявних сторінок: %d."
+
+msgid "Rollback last import (remove only items created by this importer)"
+msgstr "Скасувати останній імпорт (видалити лише елементи, створені імпортером)"
+
+msgid "Unlock the primary color before applying the logo color."
+msgstr "Розблокуйте основний колір перед застосуванням кольору логотипа."
