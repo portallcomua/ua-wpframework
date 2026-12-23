@@ -28,7 +28,7 @@ function uawpf_github_release() {
 		'headers' => array( 'Accept' => 'application/vnd.github+json', 'User-Agent' => 'UA-WP-Framework/' . UAF_VERSION ),
 	) );
 	if ( is_wp_error( $response ) || 200 !== wp_remote_retrieve_response_code( $response ) ) {
-		set_site_transient( $cache_key, array(), HOUR_IN_SECONDS );
+		set_site_transient( $cache_key, array(), 2 * MINUTE_IN_SECONDS );
 		return array();
 	}
 	$data = json_decode( wp_remote_retrieve_body( $response ), true );
@@ -103,6 +103,16 @@ function uawpf_theme_update_details( $result, $action, $args ) {
 	);
 }
 add_filter( 'themes_api', 'uawpf_theme_update_details', 10, 3 );
+
+/**
+ * A manual WordPress theme-update check must also invalidate our GitHub cache.
+ * Otherwise an earlier empty GitHub response can hide a newly published release.
+ */
+function uawpf_clear_github_cache_on_theme_check() {
+	delete_site_transient( 'uawpf_github_release_beta' );
+	delete_site_transient( 'uawpf_github_release_stable' );
+}
+add_action( 'delete_site_transient_update_themes', 'uawpf_clear_github_cache_on_theme_check' );
 
 function uawpf_clear_update_cache( $upgrader, $options ) {
 	if ( isset( $options['type'] ) && 'theme' === $options['type'] ) {
