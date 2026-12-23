@@ -31,6 +31,11 @@ jobs:
           tools: none
       - name: Check PHP syntax
         run: find . -type f -name '*.php' -not -path './archive/*' -print0 | xargs -0 -n1 php -l
+      - name: Install gettext and validate translation catalog
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gettext
+          msgfmt --check -o /tmp/ua-wpframework-uk.mo languages/uk_UA.po
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
@@ -45,6 +50,11 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+      - name: Compile Ukrainian translations
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gettext
+          msgfmt --check -o languages/uk_UA.mo languages/uk_UA.po
       - name: Validate deployment secrets
         shell: bash
         env:
