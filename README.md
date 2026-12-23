@@ -2,7 +2,7 @@
 
 A modular WordPress theme framework by [portallcomua](https://github.com/portallcomua).
 
-## Development build 0.7.0-beta.1
+## Development build 0.7.0-beta.2
 
 This is a functional test build for installation and validation on BizMoney. It is not yet a production-certified release. Existing theme modules and settings are retained.
 
