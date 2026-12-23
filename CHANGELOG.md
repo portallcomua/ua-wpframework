@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.0 (testing branch)
+- Added a dedicated WooCommerce integration module with storefront-specific styles.
+- Added responsive product grids, product detail layout, cart header link and AJAX cart fragments.
+- Added Customizer controls for product columns, header cart visibility and product card shadow.
+- Preserved native WooCommerce templates and hooks for extension compatibility.
+- Fixed duplicate before-footer action and made the header layout setting effective.
+- Added CI validation for PHP, JavaScript and translation catalogs.
+
 ## 0.5.1
 - Corrected theme version metadata and removed the duplicate Visual Builder include.
 - Hardened the GitHub Releases updater and enabled WordPress background auto-updates for this theme.
