@@ -1,0 +1,86 @@
+name: Deploy UA WP Framework to BizMoney test site
+
+on:
+  push:
+    branches:
+      - feature/woocommerce-bizmoney-test
+    paths:
+      - '**'
+      - '!README.md'
+      - '!README.txt'
+      - '!CHANGELOG.md'
+      - '!.github/workflows/deploy.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ua-wpframework-bizmoney-test-deploy
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    name: Validate theme before BizMoney deployment
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          tools: none
+      - name: Check PHP syntax
+        run: find . -type f -name '*.php' -not -path './archive/*' -print0 | xargs -0 -n1 php -l
+      - name: Install gettext and validate translation catalog
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gettext
+          msgfmt --check -o /tmp/ua-wpframework-uk.mo languages/uk_UA.po
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check JavaScript syntax
+        run: find assets/js -type f -name '*.js' -print0 | xargs -0 -n1 node --check
+
+  deploy:
+    name: Deploy only to BizMoney theme directory
+    needs: validate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Compile Ukrainian translations
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gettext
+          msgfmt --check -o languages/uk_UA.mo languages/uk_UA.po
+      - name: Validate BizMoney-only deployment secrets
+        shell: bash
+        env:
+          DEPLOY_HOST: ${{ secrets.BIZMONEY_DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.BIZMONEY_DEPLOY_USER }}
+          DEPLOY_KEY: ${{ secrets.BIZMONEY_DEPLOY_SSH_KEY }}
+          DEPLOY_PATH: ${{ secrets.BIZMONEY_DEPLOY_PATH }}
+        run: |
+          test -n "$DEPLOY_HOST" || (echo "Missing BIZMONEY_DEPLOY_HOST secret" && exit 1)
+          test -n "$DEPLOY_USER" || (echo "Missing BIZMONEY_DEPLOY_USER secret" && exit 1)
+          test -n "$DEPLOY_KEY" || (echo "Missing BIZMONEY_DEPLOY_SSH_KEY secret" && exit 1)
+          test -n "$DEPLOY_PATH" || (echo "Missing BIZMONEY_DEPLOY_PATH secret" && exit 1)
+          case "$DEPLOY_PATH" in
+            */wp-content/themes/ua-wpframework/) ;;
+            *) echo "BIZMONEY_DEPLOY_PATH must be the exact BizMoney ua-wpframework theme directory and end with /"; exit 1 ;;
+          esac
+      - name: Deploy over SSH to BizMoney only
+        uses: easingthemes/ssh-deploy@v5.1.0
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.BIZMONEY_DEPLOY_SSH_KEY }}
+          REMOTE_HOST: ${{ secrets.BIZMONEY_DEPLOY_HOST }}
+          REMOTE_USER: ${{ secrets.BIZMONEY_DEPLOY_USER }}
+          REMOTE_PORT: ${{ secrets.BIZMONEY_DEPLOY_PORT || 22 }}
+          TARGET: ${{ secrets.BIZMONEY_DEPLOY_PATH }}
+          SOURCE: ./
+          ARGS: '-rlgoDzvc'
+          EXCLUDE: '/.git/, /.github/, /archive/, /build/, *.zip, README.md, README.txt, CHANGELOG.md, LICENSE'
