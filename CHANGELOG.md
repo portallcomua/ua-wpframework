@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.7.0-beta.3 (locale and update verification build)
+- Compiled and validated both uk and uk_UA translation catalogs for WordPress locale compatibility.
+
 ## 0.7.0-beta.2 (update-path verification build)
 - Version-only follow-up release used to verify WordPress beta-channel Update Now from beta.1.
 
