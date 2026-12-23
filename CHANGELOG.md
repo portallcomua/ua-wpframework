@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.0-beta.6 (updater cache fix)
+- Clear the custom GitHub release cache whenever WordPress runs a manual theme-update check.
+- Reduce negative-response caching to two minutes so a release published after an earlier check becomes discoverable quickly.
+
+
 ## 0.7.0-beta.4 (logo color and update verification build)
 - Fixed logo color quantization for bright RGB channels and protected manually locked primary colors.
 
