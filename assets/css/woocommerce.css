@@ -12,7 +12,7 @@
 .uawpf-woocommerce ul.products li.product .price{margin:0 0 12px;color:var(--uaf-primary);font-size:1.08rem;font-weight:800}
 .uawpf-woocommerce .price del{color:var(--uaf-muted);font-size:.88em;opacity:.75}
 .uawpf-woocommerce .price ins{text-decoration:none}
-.uawpf-woocommerce span.onsale{top:12px;left:12px;min-height:0;min-width:0;padding:6px 10px;border-radius:999px;background:var(--uaf-accent);color:#20252b;font-size:.78rem;line-height:1.3}
+.uawpf-woocommerce span.onsale{top:12px;left:12px;min-height:0;min-width:0;padding:6px 10px;border-radius:999px;background:var(--uaf-accent);color:var(--uaf-accent-contrast,#20252b);font-size:.78rem;line-height:1.3}
 .uawpf-woocommerce ul.products li.product .button{width:100%;margin:8px 0 0;text-align:center}
 .uawpf-woocommerce .star-rating{color:#e5a400}
 .uawpf-woocommerce .woocommerce-result-count{color:var(--uaf-muted)}
