@@ -104,7 +104,7 @@ function uawpf_starter_handle_import() {
 			if ( ! is_wp_error( $id ) ) { update_post_meta( $id, '_uawpf_imported_template', $key ); $created[] = (int) $id; $page_ids[ $slug ] = (int) $id; }
 		}
 		$menu_id = 0; $menu_created = false; $menu_item_ids = array(); $old_locations = get_theme_mod( 'nav_menu_locations', array() );
-		if ( ! empty( $_POST['import_menu'] ) && $page_ids ) {
+		if ( ! empty( $_POST['import_menu'] ) && empty( $old_locations['primary'] ) && $page_ids ) {
 			$menu_name = 'UA WP Framework — ' . $catalog[ $key ]['title']; $menu = wp_get_nav_menu_object( $menu_name ); $menu_created = ! $menu; $menu_id = $menu ? $menu->term_id : wp_create_nav_menu( $menu_name );
 		}
 		if ( $menu_id && ! is_wp_error( $menu_id ) ) {
@@ -113,7 +113,7 @@ function uawpf_starter_handle_import() {
 		}
 		if ( ! empty( $_POST['import_products'] ) && class_exists( 'WooCommerce' ) && in_array( $key, array( 'store', 'fashion', 'electronics', 'catalog' ), true ) ) { $created_products = uawpf_starter_create_products( $key ); }
 		$old_front = get_option( 'show_on_front' ); $old_page = get_option( 'page_on_front' );
-		if ( isset( $page_ids['home'] ) && ( 'posts' === $old_front || ! $old_page ) ) { update_option( 'uawpf_starter_previous_front', array( 'show_on_front' => $old_front, 'page_on_front' => $old_page ) ); update_option( 'show_on_front', 'page' ); update_option( 'page_on_front', $page_ids['home'] ); }
+		if ( ! empty( $_POST['set_homepage'] ) && isset( $page_ids['home'] ) && ( 'posts' === $old_front || ! $old_page ) ) { update_option( 'uawpf_starter_previous_front', array( 'show_on_front' => $old_front, 'page_on_front' => $old_page ) ); update_option( 'show_on_front', 'page' ); update_option( 'page_on_front', $page_ids['home'] ); }
 		update_option( 'uawpf_starter_last_import', array( 'template' => $key, 'created' => $created, 'skipped' => $skipped, 'menu_id' => is_wp_error( $menu_id ) ? 0 : (int) $menu_id, 'menu_created' => ! empty( $menu_created ), 'menu_item_ids' => $menu_item_ids, 'old_locations' => $old_locations, 'created_products' => $created_products, 'created_at' => time() ) );
 		wp_safe_redirect( add_query_arg( array( 'page' => 'uawpf-starter-templates', 'imported' => count( $created ) ), admin_url( 'themes.php' ) ) ); exit;
 	}
