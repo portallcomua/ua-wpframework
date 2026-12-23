@@ -432,3 +432,6 @@ msgstr "Створити й призначити стартове меню, як
 
 msgid "Set imported Home page as front page when no static homepage exists"
 msgstr "Зробити імпортовану головну сторінку стартовою, якщо статична головна ще не налаштована"
+
+msgid "Created %d pages and %d products. Skipped existing pages: %d."
+msgstr "Створено сторінок: %d, товарів: %d. Пропущено наявних сторінок: %d."
