@@ -1,0 +1,122 @@
+<?php
+/**
+ * Starter templates and safe, repeatable demo importer.
+ *
+ * @package UA_WP_Framework
+ */
+if ( ! defined( 'ABSPATH' ) ) { exit; }
+
+function uawpf_starter_catalog() {
+	return array(
+		'business' => array( 'title' => 'Business & Services', 'pages' => array(
+			'home' => array( 'Home', 'A clear introduction to your business, services and results.', '<h1>We help your business grow</h1><p>Professional services, clear process and measurable results.</p><h2>What we do</h2><p>Describe your core services and the value clients receive.</p><h2>Why choose us</h2><p>Experience, transparent communication and reliable delivery.</p><h2>Contact us</h2><p>Tell visitors how to request a consultation.</p>' ),
+			'about' => array( 'About us', 'Our story and approach.', '<h1>About our company</h1><p>Introduce your team, experience and values.</p><h2>Our approach</h2><p>Explain how you work with customers.</p>' ),
+			'services' => array( 'Services', 'Services and expertise.', '<h1>Our services</h1><h2>Service one</h2><p>Describe the result and scope.</p><h2>Service two</h2><p>Describe the result and scope.</p><h2>Service three</h2><p>Describe the result and scope.</p>' ),
+			'contact' => array( 'Contact', 'Contact information and enquiry details.', '<h1>Contact us</h1><p>Phone: [your phone]</p><p>Email: [your email]</p><p>Address: [your address]</p>' ),
+		) ),
+		'saas' => array( 'SaaS / Product', 'pages' => array(
+			'home' => array( 'Home', 'Product landing page.', '<h1>One workspace. Better work.</h1><p>Explain your product promise in one sentence.</p><h2>Everything your team needs</h2><p>Feature one · Feature two · Feature three.</p><h2>Plans</h2><p>Present plans and a clear call to action.</p>' ),
+			'features' => array( 'Features', 'Product features.', '<h1>Product features</h1><p>Show the key workflows and benefits.</p>' ),
+			'pricing' => array( 'Pricing', 'Plans and pricing.', '<h1>Simple pricing</h1><p>Describe each plan and what is included.</p>' ),
+			'contact' => array( 'Contact', 'Contact sales.', '<h1>Talk to our team</h1><p>Provide your sales contact details.</p>' ),
+		) ),
+		'portfolio' => array( 'Portfolio', 'pages' => array(
+			'home' => array( 'Home', 'Personal portfolio.', '<h1>Hi, I am [Your Name]</h1><p>I create thoughtful digital experiences.</p><h2>Selected work</h2><p>Showcase your strongest projects.</p>' ),
+			'projects' => array( 'Projects', 'Project gallery.', '<h1>Selected projects</h1><p>Add project descriptions, images and outcomes.</p>' ),
+			'about' => array( 'About', 'About the author.', '<h1>About me</h1><p>Share your background and approach.</p>' ),
+			'contact' => array( 'Contact', 'Contact details.', '<h1>Let’s work together</h1><p>Add your email and social links.</p>' ),
+		) ),
+		'promo' => array( 'Promotional Landing', 'pages' => array(
+			'home' => array( 'Home', 'Campaign landing page.', '<h1>Meet something worth sharing</h1><p>Introduce your offer and its main benefit.</p><h2>What is included</h2><p>List the main benefits and terms.</p><h2>Get started</h2><p>Add your call to action.</p>' ),
+			'details' => array( 'Offer details', 'Campaign details.', '<h1>Offer details</h1><p>Explain the offer, dates and conditions.</p>' ),
+			'faq' => array( 'FAQ', 'Frequently asked questions.', '<h1>Frequently asked questions</h1><h2>How does it work?</h2><p>Explain the process.</p>' ),
+			'contact' => array( 'Contact', 'Contact details.', '<h1>Contact</h1><p>Provide support contact details.</p>' ),
+		) ),
+		'news' => array( 'News / Media', 'pages' => array(
+			'home' => array( 'Home', 'News homepage.', '<h1>Latest news</h1><p>Use the posts page to publish current stories and updates.</p><h2>Top stories</h2><p>Feature important editorial content here.</p>' ),
+			'about' => array( 'About the newsroom', 'Editorial information.', '<h1>About us</h1><p>Describe the publication and editorial standards.</p>' ),
+			'advertise' => array( 'Advertise', 'Advertising information.', '<h1>Advertise with us</h1><p>Describe available placements and contact details.</p>' ),
+			'contact' => array( 'Contact', 'Editorial contact.', '<h1>Contact the newsroom</h1><p>Add editorial contact details.</p>' ),
+		) ),
+		'magazine' => array( 'Magazine / Blog', 'pages' => array(
+			'home' => array( 'Home', 'Magazine homepage.', '<h1>Stories, ideas and inspiration</h1><p>Publish articles by category and highlight featured stories.</p>' ),
+			'about' => array( 'About', 'About the magazine.', '<h1>About this magazine</h1><p>Describe your publication and contributors.</p>' ),
+			'authors' => array( 'Authors', 'Contributor information.', '<h1>Our authors</h1><p>Introduce writers and contributors.</p>' ),
+			'contact' => array( 'Contact', 'Contact details.', '<h1>Contact</h1><p>Provide editorial contact information.</p>' ),
+		) ),
+		'store' => array( 'WooCommerce — Universal', 'pages' => array(
+			'home' => array( 'Home', 'Store homepage.', '<h1>Welcome to our store</h1><p>Discover products selected for you.</p><h2>Shop categories</h2><p>Introduce your product categories.</p>' ),
+			'about' => array( 'About', 'About the store.', '<h1>About our store</h1><p>Explain your products and service.</p>' ),
+			'delivery' => array( 'Delivery & Returns', 'Delivery information.', '<h1>Delivery and returns</h1><p>Publish your delivery and return terms.</p>' ),
+			'contact' => array( 'Contact', 'Customer support.', '<h1>Customer support</h1><p>Add your support details.</p>' ),
+		) ),
+		'fashion' => array( 'WooCommerce — Fashion', 'pages' => array(
+			'home' => array( 'Home', 'Fashion storefront.', '<h1>New season. Your style.</h1><p>Showcase collections and new arrivals.</p><h2>Featured collection</h2><p>Introduce your latest collection.</p>' ),
+			'collections' => array( 'Collections', 'Fashion collections.', '<h1>Collections</h1><p>Describe your seasonal collections.</p>' ),
+			'sizing' => array( 'Size guide', 'Sizing information.', '<h1>Size guide</h1><p>Add your measurements and fitting advice.</p>' ),
+			'contact' => array( 'Contact', 'Customer support.', '<h1>Contact</h1><p>Add your support contact details.</p>' ),
+		) ),
+		'electronics' => array( 'WooCommerce — Electronics', 'pages' => array(
+			'home' => array( 'Home', 'Electronics storefront.', '<h1>Technology that works for you</h1><p>Highlight reliable devices and accessories.</p><h2>Popular categories</h2><p>Introduce your main categories.</p>' ),
+			'brands' => array( 'Brands', 'Brands and manufacturers.', '<h1>Brands</h1><p>List the brands available in your store.</p>' ),
+			'warranty' => array( 'Warranty', 'Warranty information.', '<h1>Warranty and service</h1><p>Explain warranty and support terms.</p>' ),
+			'contact' => array( 'Contact', 'Customer support.', '<h1>Contact</h1><p>Add your support contact details.</p>' ),
+		) ),
+		'catalog' => array( 'WooCommerce — Catalog', 'pages' => array(
+			'home' => array( 'Home', 'Product catalog.', '<h1>Explore our catalog</h1><p>Browse products and find what you need.</p>' ),
+			'categories' => array( 'Categories', 'Catalog categories.', '<h1>Product categories</h1><p>Describe your main catalog categories.</p>' ),
+			'about' => array( 'About', 'About the catalog.', '<h1>About our catalog</h1><p>Explain your assortment and service.</p>' ),
+			'contact' => array( 'Contact', 'Contact details.', '<h1>Contact</h1><p>Add your contact information.</p>' ),
+		) ),
+	);
+	return apply_filters( 'uawpf_starter_catalog', $catalog );
+}
+function uawpf_starter_admin_menu() {
+	add_theme_page( __( 'Starter Templates', 'ua-wpframework' ), __( 'Starter Templates', 'ua-wpframework' ), 'edit_theme_options', 'uawpf-starter-templates', 'uawpf_starter_admin_page' );
+}
+add_action( 'admin_menu', 'uawpf_starter_admin_menu', 31 );
+function uawpf_starter_admin_page() {
+	if ( ! current_user_can( 'edit_theme_options' ) ) { return; }
+	$catalog = uawpf_starter_catalog(); $last = get_option( 'uawpf_starter_last_import', array() );
+	?>
+	<div class="wrap"><h1><?php esc_html_e( 'Starter Templates', 'ua-wpframework' ); ?></h1>
+	<p><?php esc_html_e( 'Import a compact starter site into the existing WordPress installation. Existing pages and menus are never overwritten or deleted.', 'ua-wpframework' ); ?></p>
+	<div class="uawpf-starter-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;max-width:1100px">
+	<?php foreach ( $catalog as $key => $template ) : ?><div style="background:#fff;border:1px solid #dcdcde;padding:18px;border-radius:8px"><h2><?php echo esc_html( $template['title'] ); ?></h2><p><?php echo esc_html( sprintf( __( '%d starter pages, menu and homepage setup', 'ua-wpframework' ), count( $template['pages'] ) ) ); ?></p><form method="post"><?php wp_nonce_field( 'uawpf_import_' . $key ); ?><input type="hidden" name="uawpf_starter_action" value="import"><input type="hidden" name="template" value="<?php echo esc_attr( $key ); ?>"><button class="button button-primary"><?php esc_html_e( 'Import selected template', 'ua-wpframework' ); ?></button></form></div><?php endforeach; ?>
+	</div>
+	<?php if ( ! empty( $last['created'] ) ) : ?><hr><h2><?php esc_html_e( 'Last import', 'ua-wpframework' ); ?></h2><p><?php echo esc_html( sprintf( __( 'Created %d pages. Skipped existing content: %d.', 'ua-wpframework' ), count( $last['created'] ), absint( $last['skipped'] ) ) ); ?></p><form method="post"><?php wp_nonce_field( 'uawpf_starter_rollback' ); ?><input type="hidden" name="uawpf_starter_action" value="rollback"><button class="button"><?php esc_html_e( 'Rollback last import (remove only pages created by this importer)', 'ua-wpframework' ); ?></button></form><?php endif; ?>
+	</div><?php
+}
+function uawpf_starter_handle_import() {
+	if ( ! is_admin() || empty( $_POST['uawpf_starter_action'] ) || ! current_user_can( 'edit_theme_options' ) ) { return; }
+	$action = sanitize_key( wp_unslash( $_POST['uawpf_starter_action'] ) );
+	if ( 'import' === $action ) {
+		$key = isset( $_POST['template'] ) ? sanitize_key( wp_unslash( $_POST['template'] ) ) : '';
+		check_admin_referer( 'uawpf_import_' . $key );
+		$catalog = uawpf_starter_catalog(); if ( empty( $catalog[ $key ] ) ) { return; }
+		$created = array(); $skipped = 0; $page_ids = array();
+		foreach ( $catalog[ $key ]['pages'] as $slug => $page ) {
+			$existing = get_page_by_path( $slug, OBJECT, 'page' );
+			if ( $existing ) { $skipped++; $page_ids[ $slug ] = $existing->ID; continue; }
+			$id = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => $page[0], 'post_name' => $slug, 'post_excerpt' => $page[1], 'post_content' => wp_kses_post( $page[2] ) ), true );
+			if ( ! is_wp_error( $id ) ) { update_post_meta( $id, '_uawpf_imported_template', $key ); $created[] = (int) $id; $page_ids[ $slug ] = (int) $id; }
+		}
+		$menu_name = 'UA WP Framework — ' . $catalog[ $key ]['title']; $menu = wp_get_nav_menu_object( $menu_name ); $menu_id = $menu ? $menu->term_id : wp_create_nav_menu( $menu_name );
+		if ( ! is_wp_error( $menu_id ) ) {
+			$items = wp_get_nav_menu_items( $menu_id ); if ( empty( $items ) ) { foreach ( $page_ids as $slug => $page_id ) { wp_update_nav_menu_item( $menu_id, 0, array( 'menu-item-title' => get_the_title( $page_id ), 'menu-item-object' => 'page', 'menu-item-object-id' => $page_id, 'menu-item-type' => 'post_type', 'menu-item-status' => 'publish' ) ); } }
+			$locations = get_theme_mod( 'nav_menu_locations', array() ); if ( empty( $locations['primary'] ) ) { $locations['primary'] = (int) $menu_id; set_theme_mod( 'nav_menu_locations', $locations ); }
+		}
+		$old_front = get_option( 'show_on_front' ); $old_page = get_option( 'page_on_front' );
+		if ( isset( $page_ids['home'] ) && ( 'posts' === $old_front || ! $old_page ) ) { update_option( 'uawpf_starter_previous_front', array( 'show_on_front' => $old_front, 'page_on_front' => $old_page ) ); update_option( 'show_on_front', 'page' ); update_option( 'page_on_front', $page_ids['home'] ); }
+		update_option( 'uawpf_starter_last_import', array( 'template' => $key, 'created' => $created, 'skipped' => $skipped, 'menu_id' => is_wp_error( $menu_id ) ? 0 : (int) $menu_id, 'created_at' => time() ) );
+		wp_safe_redirect( add_query_arg( array( 'page' => 'uawpf-starter-templates', 'imported' => count( $created ) ), admin_url( 'themes.php' ) ) ); exit;
+	}
+	if ( 'rollback' === $action ) {
+		check_admin_referer( 'uawpf_starter_rollback' ); $last = get_option( 'uawpf_starter_last_import', array() );
+		foreach ( (array) ( $last['created'] ?? array() ) as $id ) { if ( get_post_meta( $id, '_uawpf_imported_template', true ) === ( $last['template'] ?? '' ) ) { wp_delete_post( $id, true ); } }
+		$previous = get_option( 'uawpf_starter_previous_front', array() ); if ( $previous ) { update_option( 'show_on_front', $previous['show_on_front'] ); update_option( 'page_on_front', $previous['page_on_front'] ); delete_option( 'uawpf_starter_previous_front' ); }
+		delete_option( 'uawpf_starter_last_import' );
+		wp_safe_redirect( admin_url( 'themes.php?page=uawpf-starter-templates&rolled_back=1' ) ); exit;
+	}
+}
+add_action( 'admin_init', 'uawpf_starter_handle_import' );
