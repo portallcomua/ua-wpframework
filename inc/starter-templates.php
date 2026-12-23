@@ -137,7 +137,7 @@ function uawpf_starter_handle_import() {
 		check_admin_referer( 'uawpf_starter_rollback' ); $last = get_option( 'uawpf_starter_last_import', array() );
 		foreach ( (array) ( $last['created'] ?? array() ) as $id ) {
 			$post = get_post( $id ); $saved_hash = get_post_meta( $id, '_uawpf_imported_hash', true );
-			if ( $post && get_post_meta( $id, '_uawpf_imported_template', true ) === ( $last['template'] ?? '' ) && $saved_hash && hash_equals( $saved_hash, hash( 'sha256', $post->post_title . "\n" . $post->post_content ) ) ) { wp_delete_post( $id, true ); }
+			if ( $post && get_post_meta( $id, '_uawpf_imported_template', true ) === ( $last['template'] ?? '' ) && $saved_hash && hash_equals( $saved_hash, uawpf_starter_item_hash( $id ) ) ) { wp_delete_post( $id, true ); }
 		}
 		foreach ( (array) ( $last['created_products'] ?? array() ) as $id ) {
 			$post = get_post( $id ); $saved_hash = get_post_meta( $id, '_uawpf_imported_hash', true );
@@ -174,7 +174,7 @@ function uawpf_starter_create_products( $template ) {
 		update_post_meta( $id, '_price', (string) ( 19 + $index * 10 ) );
 		$post = get_post( $id );
 		update_post_meta( $id, '_uawpf_imported_template', $template );
-		update_post_meta( $id, '_uawpf_imported_hash', hash( 'sha256', $post->post_title . "\n" . $post->post_content ) );
+		update_post_meta( $id, '_uawpf_imported_hash', uawpf_starter_item_hash( $id ) );
 		update_post_meta( $id, '_uawpf_imported_product_key', $template . '-' . $index );
 		$ids[] = (int) $id;
 	}
