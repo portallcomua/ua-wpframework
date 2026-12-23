@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.7.0-beta.2 (update-path verification build)
+- Version-only follow-up release used to verify WordPress beta-channel Update Now from beta.1.
+
 ## 0.7.0-beta.1 (test build — not production certified)
 - Added Smart Color System with preset palettes, per-token color controls, manual locks, derived design tokens and dominant-color sampling from the configured logo when GD is available.
 - Added Starter Templates catalog for business, SaaS/product, portfolio, promotional, news/media, magazine/blog and WooCommerce store layouts.
