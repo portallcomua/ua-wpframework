@@ -99,7 +99,7 @@ function uawpf_theme_update_details( $result, $action, $args ) {
 		'homepage' => $release['url'],
 		'download_link' => $release['package'],
 		'sections' => array(
-			'description' => esc_html__( 'Lightweight universal framework for WordPress.', 'ua-wpframework' ),
+			'description' => esc_html__( 'Lightweight universal WordPress framework.', 'ua-wpframework' ),
 			'changelog' => $release['notes'],
 		),
 	);
