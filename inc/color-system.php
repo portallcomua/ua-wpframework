@@ -7,7 +7,7 @@
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
 function uawpf_color_defaults() {
-	return array( 'primary' => '#0057b8', 'accent' => '#ffd700', 'secondary' => '#263746', 'text' => '#20252b', 'muted' => '#66717d', 'background' => '#f5f7f9', 'surface' => '#ffffff', 'border' => '#e3e7eb', 'manual' => array() );
+	return array( 'primary' => '#0057b8', 'accent' => '#ffd700', 'secondary' => '#263746', 'text' => '#20252b', 'muted' => '#66717d', 'background' => '#f5f7f9', 'surface' => '#ffffff', 'border' => '#e3e7eb', 'primary_contrast' => '#ffffff', 'accent_contrast' => '#20252b', 'manual' => array() );
 }
 function uawpf_color_hex( $value, $fallback ) {
 	$value = sanitize_hex_color( $value );
@@ -35,7 +35,9 @@ function uawpf_color_derive( $primary ) {
 	$accent = uawpf_color_mix( $primary, '#ffb000', .55 );
 	$surface = '#ffffff'; $background = '#f5f7f9';
 	$text = uawpf_color_contrast( '#20252b', $background ) >= 4.5 ? '#20252b' : '#111111';
-	return array( 'primary' => $primary, 'accent' => $accent, 'secondary' => uawpf_color_mix( $primary, '#17212b', .65 ), 'text' => $text, 'muted' => '#66717d', 'background' => $background, 'surface' => $surface, 'border' => '#e3e7eb' );
+	$primary_contrast = uawpf_color_contrast( $primary, '#ffffff' ) >= uawpf_color_contrast( $primary, '#111111' ) ? '#ffffff' : '#111111';
+	$accent_contrast = uawpf_color_contrast( $accent, '#ffffff' ) >= uawpf_color_contrast( $accent, '#111111' ) ? '#ffffff' : '#111111';
+	return array( 'primary' => $primary, 'accent' => $accent, 'secondary' => uawpf_color_mix( $primary, '#17212b', .65 ), 'text' => $text, 'muted' => '#66717d', 'background' => $background, 'surface' => $surface, 'border' => '#e3e7eb', 'primary_contrast' => $primary_contrast, 'accent_contrast' => $accent_contrast );
 }
 function uawpf_color_options() {
 	$saved = get_option( 'uawpf_color_system', array() ); $base = uawpf_color_defaults();
@@ -104,8 +106,9 @@ function uawpf_color_logo_sample() {
 	if ( ! $path || ! file_exists( $path ) || ! function_exists( 'imagecreatefromstring' ) ) { wp_send_json_error( array( 'message' => __( 'Set a logo first and ensure the server supports GD image processing.', 'ua-wpframework' ) ) ); }
 	$raw = file_get_contents( $path ); $image = $raw ? @imagecreatefromstring( $raw ) : false;
 	if ( ! $image ) { wp_send_json_error( array( 'message' => __( 'The logo format could not be read.', 'ua-wpframework' ) ) ); }
+	if ( ! imageistruecolor( $image ) && function_exists( 'imagepalettetotruecolor' ) ) { imagepalettetotruecolor( $image ); }
 	$w = imagesx( $image ); $h = imagesy( $image ); $step = max( 1, (int) floor( max( $w, $h ) / 80 ) ); $counts = array();
-	for ( $y = 0; $y < $h; $y += $step ) { for ( $x = 0; $x < $w; $x += $step ) { $rgb = imagecolorat( $image, $x, $y ); $r = ( $rgb >> 16 ) & 255; $g = ( $rgb >> 8 ) & 255; $b = $rgb & 255; if ( max( $r, $g, $b ) > 245 && min( $r, $g, $b ) > 225 ) { continue; } $key = sprintf( '#%02x%02x%02x', (int) ( round( $r / 32 ) * 32 ), (int) ( round( $g / 32 ) * 32 ), (int) ( round( $b / 32 ) * 32 ) ); $counts[ $key ] = ( $counts[ $key ] ?? 0 ) + 1; } }
+	for ( $y = 0; $y < $h; $y += $step ) { for ( $x = 0; $x < $w; $x += $step ) { $rgb = imagecolorat( $image, $x, $y ); $alpha = ( $rgb >> 24 ) & 0x7F; if ( $alpha > 64 ) { continue; } $r = ( $rgb >> 16 ) & 255; $g = ( $rgb >> 8 ) & 255; $b = $rgb & 255; if ( max( $r, $g, $b ) > 245 && min( $r, $g, $b ) > 225 ) { continue; } $key = sprintf( '#%02x%02x%02x', (int) ( round( $r / 32 ) * 32 ), (int) ( round( $g / 32 ) * 32 ), (int) ( round( $b / 32 ) * 32 ) ); $counts[ $key ] = ( $counts[ $key ] ?? 0 ) + 1; } }
 	imagedestroy( $image ); if ( empty( $counts ) ) { wp_send_json_error( array( 'message' => __( 'No usable dominant color was found.', 'ua-wpframework' ) ) ); }
 	arsort( $counts ); $color = sanitize_hex_color( key( $counts ) ); wp_send_json_success( array( 'color' => $color ) );
 }
