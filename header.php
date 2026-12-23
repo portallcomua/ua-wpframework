@@ -26,7 +26,8 @@
 	<?php endif; ?>
 
 	<?php do_action( 'uawpf_before_header' ); ?>
-	<header id="masthead" class="site-header uaf-header-<?php echo esc_attr( 'logo-left' ); ?>">
+	<?php $header_style = get_theme_mod( 'uaf_header_style', 'logo-left' ); ?>
+	<header id="masthead" class="site-header uaf-header-<?php echo esc_attr( $header_style ); ?>">
 		<div class="uaf-container header-inner">
 			<div class="site-branding"><?php uaf_site_branding(); ?></div>
 
@@ -62,6 +63,7 @@
 					?>
 					<a class="uaf-button" href="<?php echo esc_url( $button_url ); ?>"><?php echo esc_html( $button_text ); ?></a>
 				<?php endif; ?>
+				<?php do_action( 'uaf_header_shop_actions' ); ?>
 			</div>
 		</div>
 	</header>
