@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.7.0 (test build — not production certified)
+- Added Smart Color System with preset palettes, per-token color controls, manual locks, derived design tokens and dominant-color sampling from the configured logo when GD is available.
+- Added Starter Templates catalog for business, SaaS/product, portfolio, promotional, news/media, magazine/blog and WooCommerce store layouts.
+- Added safe, repeatable Demo Importer: missing pages only, existing pages are preserved, starter navigation is created without replacing an assigned menu, and optional WooCommerce sample products are available only when WooCommerce is active.
+- Added rollback for importer-created pages and products, restoration of front-page/menu assignment, and guarded removal of an unchanged generated menu.
+- Kept existing Customizer, layout, widgets, Visual Builder and GitHub updater source in place.
+- Removed the unused BizMoney auto-deploy workflow from the test branch; no deployment is run.
+- Bumped theme metadata to 0.7.0.
+
 ## 0.6.0 (testing branch)
 - Added a dedicated WooCommerce integration module with storefront-specific styles.
 - Added responsive product grids, product detail layout, cart header link and AJAX cart fragments.
