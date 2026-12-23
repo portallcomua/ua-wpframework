@@ -300,3 +300,123 @@ msgstr "Перевизначити макет для цієї сторінки/�
 
 msgid "Back to top"
 msgstr "Нагору"
+
+msgid "Smart Color System"
+msgstr "Розумна система кольорів"
+
+msgid "Choose a palette or set every design token manually. Manual values are preserved when the primary color changes."
+msgstr "Оберіть палітру або налаштуйте кожен колір вручну. Зафіксовані вручну значення зберігаються під час зміни основного кольору."
+
+msgid "Palette"
+msgstr "Палітра"
+
+msgid "Custom"
+msgstr "Власна"
+
+msgid "Primary"
+msgstr "Основний"
+
+msgid "Accent"
+msgstr "Акцентний"
+
+msgid "Secondary"
+msgstr "Додатковий"
+
+msgid "Text"
+msgstr "Текст"
+
+msgid "Muted text"
+msgstr "Приглушений текст"
+
+msgid "Background"
+msgstr "Тло"
+
+msgid "Surface"
+msgstr "Поверхня"
+
+msgid "Border"
+msgstr "Межа"
+
+msgid "Lock manual value"
+msgstr "Зафіксувати ручне значення"
+
+msgid "Recalculate unlocked colors"
+msgstr "Перерахувати незакріплені кольори"
+
+msgid "Use logo dominant color"
+msgstr "Визначити основний колір логотипа"
+
+msgid "Live preview"
+msgstr "Попередній перегляд"
+
+msgid "Your website design"
+msgstr "Дизайн вашого сайту"
+
+msgid "Preview of headings, text, links and buttons with the selected palette."
+msgstr "Приклад заголовків, тексту, посилань і кнопок із вибраною палітрою."
+
+msgid "Primary button"
+msgstr "Основна кнопка"
+
+msgid "Example link"
+msgstr "Приклад посилання"
+
+msgid "Save colors"
+msgstr "Зберегти кольори"
+
+msgid "Set a logo first and ensure the server supports GD image processing."
+msgstr "Спочатку встановіть логотип і переконайтеся, що сервер підтримує обробку зображень GD."
+
+msgid "The logo format could not be read."
+msgstr "Не вдалося прочитати формат логотипа."
+
+msgid "No usable dominant color was found."
+msgstr "Не вдалося визначити придатний домінантний колір."
+
+msgid "Permission check failed."
+msgstr "Перевірку дозволів не пройдено."
+
+msgid "Starter Templates"
+msgstr "Стартові шаблони"
+
+msgid "Import a compact starter site into the existing WordPress installation. Existing pages and menus are never overwritten or deleted."
+msgstr "Імпортуйте базовий сайт у наявний WordPress. Існуючі сторінки та меню не перезаписуються і не видаляються."
+
+msgid "Import selected template"
+msgstr "Імпортувати вибраний шаблон"
+
+msgid "Also add 3 sample products"
+msgstr "Також додати 3 демонстраційні товари"
+
+msgid "Rollback last import (remove only pages created by this importer)"
+msgstr "Скасувати останній імпорт (видалити лише сторінки, створені імпортером)"
+
+msgid "Sample product created by the UA WP Framework demo importer. Replace or delete it when preparing your real catalog."
+msgstr "Демонстраційний товар, створений імпортером UA WP Framework. Замініть або видаліть його під час підготовки реального каталогу."
+
+msgid "Business & Services"
+msgstr "Бізнес і послуги"
+
+msgid "SaaS / Product"
+msgstr "SaaS / Продукт"
+
+msgid "Promotional Landing"
+msgstr "Промо-лендинг"
+
+msgid "News / Media"
+msgstr "Новини / Медіа"
+
+msgid "Magazine / Blog"
+msgstr "Журнал / Блог"
+
+msgid "WooCommerce — Universal"
+msgstr "WooCommerce — Універсальний"
+
+msgid "WooCommerce — Fashion"
+msgstr "WooCommerce — Мода"
+
+msgid "WooCommerce — Electronics"
+msgstr "WooCommerce — Електроніка"
+
+msgid "WooCommerce — Catalog"
+msgstr "WooCommerce — Каталог"
