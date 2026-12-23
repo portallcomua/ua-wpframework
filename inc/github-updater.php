@@ -46,7 +46,7 @@ function uawpf_github_release() {
 		$data = $selected;
 	}
 	if ( empty( $data['tag_name'] ) || empty( $data['assets'] ) ) {
-		set_site_transient( $cache_key, array(), HOUR_IN_SECONDS );
+		set_site_transient( $cache_key, array(), 2 * MINUTE_IN_SECONDS );
 		return array();
 	}
 	$package = '';
@@ -55,7 +55,7 @@ function uawpf_github_release() {
 			$package = esc_url_raw( $asset['browser_download_url'] ); break;
 		}
 	}
-	if ( ! $package ) { set_site_transient( $cache_key, array(), HOUR_IN_SECONDS ); return array(); }
+	if ( ! $package ) { set_site_transient( $cache_key, array(), 2 * MINUTE_IN_SECONDS ); return array(); }
 	$release = array(
 		'version' => ltrim( sanitize_text_field( $data['tag_name'] ), 'vV' ),
 		'package' => $package,
@@ -63,7 +63,7 @@ function uawpf_github_release() {
 		'notes' => ! empty( $data['body'] ) ? wp_kses_post( $data['body'] ) : '',
 		'channel' => $testing ? 'beta' : 'stable',
 	);
-	set_site_transient( $cache_key, $release, 2 * HOUR_IN_SECONDS );
+	set_site_transient( $cache_key, $release, 2 * 2 * MINUTE_IN_SECONDS );
 	return $release;
 }
 
