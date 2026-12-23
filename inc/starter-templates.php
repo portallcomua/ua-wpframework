@@ -87,6 +87,20 @@ function uawpf_starter_admin_page() {
 	<?php if ( ! empty( $last['created'] ) || ! empty( $last['created_products'] ) || ! empty( $last['menu_created'] ) ) : ?><hr><h2><?php esc_html_e( 'Last import', 'ua-wpframework' ); ?></h2><p><?php echo esc_html( sprintf( __( 'Created %d pages and %d products. Skipped existing pages: %d.', 'ua-wpframework' ), count( $last['created'] ), count( $last['created_products'] ?? array() ), absint( $last['skipped'] ) ) ); ?></p><form method="post"><?php wp_nonce_field( 'uawpf_starter_rollback' ); ?><input type="hidden" name="uawpf_starter_action" value="rollback"><button class="button"><?php esc_html_e( 'Rollback last import (remove only unchanged items created by this importer)', 'ua-wpframework' ); ?></button></form><?php endif; ?>
 	</div><?php
 }
+
+/** Fingerprint importer-created content so rollback preserves anything edited later. */
+function uawpf_starter_item_hash( $post_id ) {
+	$post = get_post( $post_id );
+	if ( ! $post ) { return ''; }
+	$payload = array( $post->post_type, $post->post_title, $post->post_content, $post->post_status, $post->post_modified_gmt );
+	if ( 'product' === $post->post_type ) {
+		$payload[] = get_post_meta( $post_id, '_price', true );
+		$payload[] = get_post_meta( $post_id, '_regular_price', true );
+		$payload[] = get_post_meta( $post_id, '_sku', true );
+	}
+	return hash( 'sha256', wp_json_encode( $payload ) );
+}
+
 function uawpf_starter_handle_import() {
 	if ( ! is_admin() || empty( $_POST['uawpf_starter_action'] ) || ! current_user_can( 'edit_theme_options' ) ) { return; }
 	$action = sanitize_key( wp_unslash( $_POST['uawpf_starter_action'] ) );
@@ -101,7 +115,7 @@ function uawpf_starter_handle_import() {
 			$existing = get_page_by_path( $slug, OBJECT, 'page' );
 			if ( $existing ) { $skipped++; $page_ids[ $slug ] = $existing->ID; continue; }
 			$id = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => $page[0], 'post_name' => $slug, 'post_excerpt' => $page[1], 'post_content' => wp_kses_post( $page[2] ) ), true );
-			if ( ! is_wp_error( $id ) ) { $post = get_post( $id ); update_post_meta( $id, '_uawpf_imported_template', $key ); update_post_meta( $id, '_uawpf_imported_hash', hash( 'sha256', $post->post_title . "\n" . $post->post_content ) ); $created[] = (int) $id; $page_ids[ $slug ] = (int) $id; }
+			if ( ! is_wp_error( $id ) ) { $post = get_post( $id ); update_post_meta( $id, '_uawpf_imported_template', $key ); update_post_meta( $id, '_uawpf_imported_hash', uawpf_starter_item_hash( $id ) ); $created[] = (int) $id; $page_ids[ $slug ] = (int) $id; }
 		}
 		$menu_id = 0; $menu_created = false; $menu_item_ids = array(); $menu_snapshot = array(); $old_locations = get_theme_mod( 'nav_menu_locations', array() );
 		if ( ! empty( $_POST['import_menu'] ) && empty( $old_locations['primary'] ) && $page_ids ) {
