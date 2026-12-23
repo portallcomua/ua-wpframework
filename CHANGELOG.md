@@ -1,25 +1,10 @@
 # Changelog
 
-## 0.3.1
-- Added dedicated settings panel and widget-based visual Layout Builder.
-- Added nine header layouts and four mobile navigation modes.
-- Added menu-item Mega Menu controls, badges and icon classes.
-- Added color presets, typography controls and list/grid blog layout settings.
-- Added custom CSS/JS and HEAD/footer code fields.
-- Added JSON import/export and per-page/post layout overrides.
-- Added dynamic widget positions and responsive visibility controls.
-
-## 0.2.0
-- Project renamed to UA WP Framework.
-- Added Ukrainian translation files and GitHub release updater.
-
-## 0.4.0
-- Added Visual Builder admin editor with draggable elements, zone switching, responsive canvas modes, element settings, duplicate/delete, and AJAX save.
-- Added header, content and footer visual layout zones rendered on the frontend.
-
-## 0.4.0
-- Added Visual Builder admin editor with draggable elements, zone switching, responsive canvas modes, element settings, duplicate/delete, and AJAX save.
-- Added header, content and footer visual layout zones rendered on the frontend.
+## 0.5.1
+- Corrected theme version metadata and removed the duplicate Visual Builder include.
+- Hardened the GitHub Releases updater and enabled WordPress background auto-updates for this theme.
+- Added an SSH deployment workflow and deployment setup documentation.
+- Clarified current framework capabilities and remaining work.
 
 ## 0.5.0
 - Rebuilt Visual Builder with a live interactive preview iframe.
@@ -28,3 +13,13 @@
 - Added global color, typography, layout and button style settings.
 - Added visual Menu Builder with top-level and submenu editing.
 - Added frontend responsive CSS output and expanded layout element support.
+
+## 0.4.0
+- Added Visual Builder admin editor with draggable elements, zone switching, responsive canvas modes, element settings, duplicate/delete, and AJAX save.
+- Added header, content and footer visual layout zones rendered on the frontend.
+
+## 0.3.1
+- Added dedicated settings panel and widget-based Layout Builder.
+- Added responsive header and mobile menu modes.
+- Added menu-item mega menu settings, badges and icon classes.
+- Added typography and color presets, custom code fields, configuration import/export and per-page/post layout overrides.
