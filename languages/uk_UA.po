@@ -420,3 +420,15 @@ msgstr "WooCommerce — Електроніка"
 
 msgid "WooCommerce — Catalog"
 msgstr "WooCommerce — Каталог"
+
+msgid "Select import components"
+msgstr "Оберіть складові для імпорту"
+
+msgid "Pages"
+msgstr "Сторінки"
+
+msgid "Create and assign starter menu if no primary menu is assigned"
+msgstr "Створити й призначити стартове меню, якщо основне меню ще не призначене"
+
+msgid "Set imported Home page as front page when no static homepage exists"
+msgstr "Зробити імпортовану головну сторінку стартовою, якщо статична головна ще не налаштована"
