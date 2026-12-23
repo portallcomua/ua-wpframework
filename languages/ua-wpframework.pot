@@ -1,5 +1,5 @@
 msgid ""
-msgstr "Project-Id-Version: UA WP Framework 0.2.0\\n\nContent-Type: text/plain; charset=UTF-8\\n"
+msgstr "Project-Id-Version: UA WP Framework 0.7.0-beta.3\\n\nContent-Type: text/plain; charset=UTF-8\\n"
 
 msgid "Accent color"
 msgstr ""
