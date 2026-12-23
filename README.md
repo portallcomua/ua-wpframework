@@ -2,7 +2,7 @@
 
 A modular WordPress theme framework by [portallcomua](https://github.com/portallcomua).
 
-## Development build 0.7.0
+## Development build 0.7.0-beta.1
 
 This is a functional test build for installation and validation on BizMoney. It is not yet a production-certified release. Existing theme modules and settings are retained.
 
@@ -27,7 +27,7 @@ The Visual Builder is an early layout editor and does not yet replace every nati
 
 ## Updates
 
-Stable releases are built by GitHub Actions from version tags and include the `ua-wpframework.zip` asset required by the WordPress theme updater. Do not publish a stable test release until the update-channel impact on any other installation using this repository has been reviewed.
+Stable tags publish normal releases. Tags containing `-beta` or `-rc` publish prereleases. Beta builds query only GitHub prereleases and disable automatic background updates, while stable installations continue to query only `/releases/latest`. This isolates BizMoney testing from stable installations such as UAServer.
 
 ## Development
 
