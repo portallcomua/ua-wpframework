@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 if ( ! defined( 'UAF_VERSION' ) ) {
-	define( 'UAF_VERSION', '0.6.0' );
+	define( 'UAF_VERSION', '0.7.0' );
 }
 if ( ! defined( 'UAF_DIR' ) ) {
 	define( 'UAF_DIR', get_template_directory() );
@@ -24,6 +24,8 @@ require_once UAF_DIR . '/inc/template-tags.php';
 require_once UAF_DIR . '/inc/framework.php';
 require_once UAF_DIR . '/inc/visual-builder.php';
 require_once UAF_DIR . '/inc/woocommerce.php';
+require_once UAF_DIR . '/inc/color-system.php';
+require_once UAF_DIR . '/inc/starter-templates.php';
 require_once UAF_DIR . '/inc/github-updater.php';
 
 function uaf_setup() {
