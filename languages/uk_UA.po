@@ -435,3 +435,6 @@ msgstr "Зробити імпортовану головну сторінку с
 
 msgid "Created %d pages and %d products. Skipped existing pages: %d."
 msgstr "Створено сторінок: %d, товарів: %d. Пропущено наявних сторінок: %d."
+
+msgid "Rollback last import (remove only items created by this importer)"
+msgstr "Скасувати останній імпорт (видалити лише елементи, створені імпортером)"
