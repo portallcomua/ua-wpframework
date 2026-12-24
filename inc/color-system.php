@@ -95,7 +95,7 @@ function uawpf_color_sanitize( $input ) {
 }
 function uawpf_color_frontend_tokens() {
 	$c = uawpf_color_options();
-	$css = ':root{--uaf-primary:' . $c['primary'] . ';--uaf-accent:' . $c['accent'] . ';--uaf-secondary:' . $c['secondary'] . ';--uaf-text:' . $c['text'] . ';--uaf-muted:' . $c['muted'] . ';--uaf-bg:' . $c['background'] . ';--uaf-surface:' . $c['surface'] . ';--uaf-border:' . $c['border'] . ';}';
+	$css = ':root{--uaf-primary:' . esc_attr( $c['primary'] ) . ';--uaf-primary-contrast:' . esc_attr( $c['primary_contrast'] ) . ';--uaf-accent:' . esc_attr( $c['accent'] ) . ';--uaf-accent-contrast:' . esc_attr( $c['accent_contrast'] ) . ';--uaf-secondary:' . esc_attr( $c['secondary'] ) . ';--uaf-text:' . esc_attr( $c['text'] ) . ';--uaf-muted:' . esc_attr( $c['muted'] ) . ';--uaf-bg:' . esc_attr( $c['background'] ) . ';--uaf-surface:' . esc_attr( $c['surface'] ) . ';--uaf-border:' . esc_attr( $c['border'] ) . ';}';
 	wp_add_inline_style( 'uaf-main', $css );
 }
 add_action( 'wp_enqueue_scripts', 'uawpf_color_frontend_tokens', 30 );
