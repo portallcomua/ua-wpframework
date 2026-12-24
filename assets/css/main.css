@@ -320,3 +320,80 @@ button, .uaf-button, input[type="submit"], .button, .wp-element-button {
  .uawpf-vb-element.row{display:block}
  .uawpf-vb-element[class*=width-]{width:100%;flex-basis:100%}
 }
+
+
+/* UA WP Framework magazine homepage and archive presentation — 0.8.0-beta.2 */
+.custom-logo{max-height:86px;width:auto}
+.header-inner{min-height:112px}
+body.uaf-sticky-enabled .site-header{position:sticky;top:0;z-index:1000;background:#fff;box-shadow:0 3px 18px rgba(20,30,40,.07)}
+.admin-bar.uaf-sticky-enabled .site-header{top:32px}
+.uaf-header-banner{padding:14px 0;background:#f5f7f9;border-bottom:1px solid var(--uaf-border)}
+.uaf-header-banner .widget{margin:0;text-align:center}
+.uaf-header-banner img{display:block;max-width:100%;height:auto;margin-inline:auto}
+.uaf-home-hero{position:relative;width:min(calc(100% - 32px),var(--uaf-container));margin:30px auto 46px;overflow:hidden;border-radius:16px;background:#17212b;box-shadow:0 16px 44px rgba(20,30,40,.14)}
+.uaf-hero-slide{display:none;position:relative;min-height:clamp(330px,42vw,560px);isolation:isolate}
+.uaf-hero-slide.is-active{display:block}
+.uaf-hero-image-link{position:absolute;inset:0;z-index:-2;display:block}
+.uaf-hero-image{display:block;width:100%;height:100%;min-height:clamp(330px,42vw,560px);object-fit:cover}
+.uaf-hero-slide:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,15,23,.88) 0%,rgba(8,15,23,.62) 48%,rgba(8,15,23,.08) 100%),linear-gradient(0deg,rgba(8,15,23,.35),transparent 55%)}
+.uaf-hero-content{position:absolute;left:clamp(24px,6vw,76px);bottom:clamp(36px,6vw,70px);width:min(650px,calc(100% - 48px));color:#fff}
+.uaf-hero-category,.uaf-card-category{margin-bottom:10px;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.uaf-hero-category a{color:#ffe08a}
+.uaf-hero-content h2{max-width:760px;margin:0 0 14px;color:#fff;font-size:clamp(2rem,4.5vw,3.8rem);line-height:1.08}
+.uaf-hero-content h2 a{color:inherit}
+.uaf-hero-content p{max-width:620px;margin:0 0 22px;color:rgba(255,255,255,.9);font-size:clamp(1rem,1.5vw,1.15rem);line-height:1.6}
+.uaf-hero-read-more{display:inline-flex;align-items:center;gap:12px;padding:11px 18px;border-radius:6px;background:var(--uaf-accent);color:#20252b;font-weight:800}
+.uaf-hero-read-more:hover{color:#20252b;text-decoration:none;filter:brightness(.96)}
+.uaf-hero-controls{position:absolute;right:24px;bottom:24px;z-index:2;display:flex;align-items:center;gap:12px}
+.uaf-hero-prev,.uaf-hero-next{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;padding:0;border:1px solid rgba(255,255,255,.5);border-radius:50%;background:rgba(10,20,30,.45);color:#fff;font-size:26px;line-height:1}
+.uaf-hero-prev:hover,.uaf-hero-next:hover{background:#fff;color:#17212b}
+.uaf-hero-dots{display:flex;align-items:center;gap:7px}
+.uaf-hero-dot{width:9px;height:9px;min-width:9px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.55)}
+.uaf-hero-dot.is-active{width:24px;border-radius:8px;background:#fff}
+.uaf-home-feed{padding-bottom:56px}
+.uaf-section-heading{display:flex;align-items:center;justify-content:space-between;margin:0 0 22px;padding-bottom:12px;border-bottom:2px solid var(--uaf-primary)}
+.uaf-section-heading h1{margin:0;font-size:clamp(1.7rem,3vw,2.25rem);line-height:1.2}
+.uaf-post-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+.uaf-card{display:flex;flex-direction:column;min-width:0;margin:0;padding:0;overflow:hidden;border:1px solid #e8ebef;border-radius:12px;background:#fff;box-shadow:0 5px 22px rgba(20,30,40,.045);transition:transform .2s ease,box-shadow .2s ease}
+.uaf-card:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(20,30,40,.1)}
+.uaf-card-image{display:block;aspect-ratio:16/9;overflow:hidden;background:#e9edf1}
+.uaf-card-image img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.uaf-card:hover .uaf-card-image img{transform:scale(1.035)}
+.uaf-card-body{display:flex;flex:1;flex-direction:column;align-items:flex-start;padding:22px}
+.uaf-card-category{font-size:.72rem;letter-spacing:.05em}
+.uaf-card-category a{color:var(--uaf-primary)}
+.uaf-card .entry-title{margin:0 0 10px;font-size:clamp(1.2rem,2vw,1.55rem);line-height:1.25}
+.uaf-card .entry-title a{color:var(--uaf-text)}
+.uaf-card .entry-title a:hover{color:var(--uaf-primary);text-decoration:none}
+.uaf-card .entry-meta{margin-bottom:10px;font-size:.82rem}
+.uaf-card .entry-summary{margin-bottom:16px;padding:0;border:0;background:transparent;color:#58636e;font-size:.96rem;line-height:1.6}
+.uaf-card .entry-summary p{margin:0}
+.uaf-card .read-more{display:inline-flex;align-items:center;gap:8px;margin-top:auto;padding:9px 14px;border-radius:5px;background:var(--uaf-primary);color:#fff;font-weight:750}
+.uaf-card .read-more:hover{color:#fff;text-decoration:none;filter:brightness(.92)}
+.uaf-front-page-content{margin:0 auto 36px;max-width:var(--uaf-container)}
+.uaf-front-page-content:empty{display:none}
+.archive .page-header,.blog .page-header{margin-bottom:24px}
+.archive .page-header h1,.blog .page-header h1{margin:0 0 8px;font-size:clamp(1.8rem,3vw,2.4rem)}
+@media(max-width:900px){
+ .custom-logo{max-height:68px}
+ .header-inner{min-height:84px}
+ .uaf-hero-content{bottom:78px}
+ .uaf-hero-controls{right:16px;bottom:16px}
+}
+@media(max-width:782px){.admin-bar.uaf-sticky-enabled .site-header{top:46px}}
+@media(max-width:680px){
+ .uaf-post-list{grid-template-columns:1fr;gap:18px}
+ .uaf-home-hero{margin:18px auto 30px;border-radius:10px}
+ .uaf-hero-slide,.uaf-hero-image{min-height:380px}
+ .uaf-hero-slide:after{background:linear-gradient(0deg,rgba(8,15,23,.92) 0%,rgba(8,15,23,.62) 58%,rgba(8,15,23,.08) 100%)}
+ .uaf-hero-content{left:20px;bottom:76px;width:calc(100% - 40px)}
+ .uaf-hero-content h2{font-size:1.9rem}
+ .uaf-hero-content p{font-size:.94rem}
+ .uaf-hero-controls{gap:8px}
+ .uaf-hero-prev,.uaf-hero-next{width:36px;height:36px}
+ .uaf-card-body{padding:18px}
+ .uaf-section-heading{margin-bottom:18px}
+}
+@media(prefers-reduced-motion:reduce){
+ .uaf-card,.uaf-card-image img{transition:none}
+}
