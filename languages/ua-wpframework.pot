@@ -441,3 +441,52 @@ msgstr ""
 
 msgid "Unlock the primary color before applying the logo color."
 msgstr ""
+
+msgid "Featured articles"
+msgstr ""
+
+msgid "Previous slide"
+msgstr ""
+
+msgid "Choose slide"
+msgstr ""
+
+msgid "Show slide %d"
+msgstr ""
+
+msgid "Next slide"
+msgstr ""
+
+msgid "Latest articles"
+msgstr ""
+
+msgid "Previous"
+msgstr ""
+
+msgid "Next"
+msgstr ""
+
+msgid "Posts navigation"
+msgstr ""
+
+msgid "No articles have been published yet."
+msgstr ""
+
+msgid "Homepage banner"
+msgstr ""
+
+msgid "Homepage banner (below header)"
+msgstr ""
+
+msgid "Homepage and hero slider"
+msgstr ""
+
+msgid "The slider uses published posts that have a featured image. Add a featured image to a post to make it eligible."
+msgstr ""
+
+msgid "Show featured-post slider on homepage"
+msgstr ""
+
+msgid "Number of slides"
+msgstr ""
+
