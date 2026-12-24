@@ -150,11 +150,18 @@ function uawpf_starter_handle_import() {
 		}
 		$menu_id = absint( $last['menu_id'] ?? 0 );
 		// Remove only menu items created by this import when an existing menu was reused.
-		if ( $menu_id && empty( $last['menu_created'] ) ) {
-			foreach ( (array) ( $last['menu_item_ids'] ?? array() ) as $menu_item_id ) {
-				$item = get_post( $menu_item_id );
-				$terms = wp_get_object_terms( $menu_item_id, 'nav_menu', array( 'fields' => 'ids' ) );
-				if ( $item && 'nav_menu_item' === $item->post_type && ! is_wp_error( $terms ) && in_array( $menu_id, array_map( 'absint', (array) $terms ), true ) ) { wp_delete_post( $menu_item_id, true ); }
+		if ( $menu_id && empty( $last['menu_created'] ) && ! empty( $last['menu_item_ids'] ) ) {
+			$current_items = wp_get_nav_menu_items( $menu_id );
+			$current_snapshot = array();
+			foreach ( (array) $current_items as $menu_item ) {
+				$current_snapshot[] = array( 'id' => (int) $menu_item->ID, 'title' => (string) $menu_item->title, 'url' => (string) $menu_item->url, 'object_id' => (int) $menu_item->object_id, 'type' => (string) $menu_item->type );
+			}
+			// If an administrator changed any item after import, preserve the whole menu.
+			if ( $current_snapshot === (array) ( $last['menu_snapshot'] ?? array() ) ) {
+				foreach ( (array) $last['menu_item_ids'] as $menu_item_id ) {
+					$item = get_post( $menu_item_id );
+					if ( $item && 'nav_menu_item' === $item->post_type ) { wp_delete_post( $menu_item_id, true ); }
+				}
 			}
 		}
 		if ( $menu_id && ! empty( $last['menu_created'] ) ) {
