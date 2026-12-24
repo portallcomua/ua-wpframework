@@ -55,3 +55,13 @@
 - Added responsive header and mobile menu modes.
 - Added menu-item mega menu settings, badges and icon classes.
 - Added typography and color presets, custom code fields, configuration import/export and per-page/post layout overrides.
+
+
+## 0.8.0-beta.1
+- Connect saved Visual Builder header/footer zones to the actual theme templates.
+- Add mobile menu toggle behavior for custom header layouts.
+- Support image URLs, widget-area selection, and safe link rendering in builder elements.
+- Publish primary/accent contrast CSS variables from Smart Color System.
+- Correct product rollback fingerprint checks and track importer-created menu items when reusing a menu.
+- Avoid adding unrelated same-slug pages to imported starter navigation.
+- Document what is implemented and what still needs runtime/design work.

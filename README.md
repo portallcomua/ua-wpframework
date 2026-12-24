@@ -2,36 +2,28 @@
 
 A modular WordPress theme framework by [portallcomua](https://github.com/portallcomua).
 
-## Development build 0.7.0-beta.6
+## 0.8.0-beta.1 — BizMoney test build
 
-This is a functional test build for installation and validation on BizMoney. It is not yet a production-certified release. Existing theme modules and settings are retained.
+This is a pre-release for installation and functional testing on **bizmoney.pp.ua**. It is not a production-certified release. The stable branch and **uaserver.pp.ua must remain untouched**.
 
-## Included modules
+### Included modules
+- WordPress theme foundation, menus, widget areas, Customizer settings, editor styles, responsive layouts, blog display controls and per-page sidebar overrides.
+- WooCommerce theme integration: product archive and single-product styling, configurable grid columns, header cart and AJAX cart fragments. Checkout, payments, shipping, taxes and order handling remain WooCommerce/plugin functionality.
+- Smart Color System: palettes, editable tokens, manual locks, derived colors, logo dominant-color sampling and foreground contrast tokens.
+- Ten Starter Templates with separate 16:9 preview illustrations.
+- Selective importer: chosen pages only; optional primary menu; homepage assignment only when no static homepage is configured; optional sample WooCommerce products.
+- Import rollback with content fingerprints for imported pages/products and tracked menu items.
+- Layout Builder for widget rows, columns and responsive visibility.
+- Visual Builder with nested elements, editable styles, responsive overrides and header/footer/content zones. Header/footer zones are connected to the actual theme templates; content is rendered at the theme's content hook.
 
-- Existing theme setup, navigation, widget areas, Customizer settings, editor styles and layout options.
-- WooCommerce integration: responsive product archive and single-product layouts, header cart, mini-cart fragments, configurable columns and native WooCommerce hooks.
-- Smart Color System: predefined palettes, individual color tokens, manual locks, derived colors and dominant-color sampling from the configured site logo (requires server GD support).
-- Starter Templates: business/services, SaaS/product, portfolio, promotional landing page, news/media, magazine/blog and four WooCommerce store directions.
-- Safe demo importer: creates missing pages only, never overwrites existing pages, creates/assigns a starter menu only when appropriate, optionally creates three WooCommerce sample products, and records importer-created content for rollback.
-- GitHub Releases updater and release ZIP workflow.
+### Remaining limitations
+- Starter page content is still structured starter copy, not ten fully art-directed demo sites with complete photography, finished sections and realistic sample content.
+- Visual Builder is a theme layout editor, not a complete Elementor/Helix-level arbitrary page builder. Its preview is an isolated iframe, not a live front-end editing session.
+- Advanced conditional display, full dynamic data binding, complete mega-menu editing parity, and formal accessibility certification are not complete.
+- CI validates PHP/JavaScript syntax and gettext catalogs; it does not execute WordPress. Runtime checks are still required on BizMoney for activation, builder rendering, menu behavior, responsive layouts, settings persistence, importer/rollback, WooCommerce cart, checkout, gateways and shipping.
 
-## Import safety
+### Import safety
+Existing content is never overwritten. A page with a matching slug is reused only if its title matches or it belongs to the same imported template; unrelated pages are skipped and are not added to the generated menu. Rollback removes only imported content whose saved fingerprint still matches. Back up BizMoney before testing the importer.
 
-The importer does not delete or overwrite existing pages, posts, products, menus or settings during import. Existing pages with matching slugs are reused as navigation targets and skipped. Sample products are optional and appear only when WooCommerce is active. Rollback removes only content marked as created by the importer; a menu is removed only if it is still unchanged from the generated version.
-
-Back up the site before testing any theme or importer. Test imports on a staging site first.
-
-## Current limitations
-
-The Visual Builder is an early layout editor and does not yet replace every native header/footer template or provide the complete feature depth of Helix Ultimate. Full drag-and-drop page building, advanced conditional display, richer starter page designs, expanded accessibility testing and cross-version runtime tests remain planned. The current CI validates PHP/JavaScript syntax and translation catalog integrity; it does not replace real WordPress and WooCommerce testing.
-
-## Updates
-
-Stable tags publish normal releases. Tags containing `-beta` or `-rc` publish prereleases. Beta builds query only GitHub prereleases and disable automatic background updates, while stable installations continue to query only `/releases/latest`. This isolates BizMoney testing from stable installations such as UAServer.
-
-## Development
-
-- Main branch: `main`
-- Current test branch: `feature/woocommerce-bizmoney-test`
-- CI: PHP 8.3 syntax, JavaScript syntax and gettext validation.
-- UAServer deployment workflow remains separate and is not changed by this test branch.
+### Updates and deployment boundary
+Beta builds query GitHub prereleases only and disable automatic background updates. Stable builds query stable releases only. This repository branch does not deploy to any site. Do not use the UAServer deployment workflow for BizMoney.
