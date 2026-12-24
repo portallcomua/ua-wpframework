@@ -441,3 +441,52 @@ msgstr "Скасувати останній імпорт (видалити ли�
 
 msgid "Unlock the primary color before applying the logo color."
 msgstr "Розблокуйте основний колір перед застосуванням кольору логотипа."
+
+msgid "Featured articles"
+msgstr "Рекомендовані статті"
+
+msgid "Previous slide"
+msgstr "Попередній слайд"
+
+msgid "Choose slide"
+msgstr "Обрати слайд"
+
+msgid "Show slide %d"
+msgstr "Показати слайд %d"
+
+msgid "Next slide"
+msgstr "Наступний слайд"
+
+msgid "Latest articles"
+msgstr "Останні статті"
+
+msgid "Previous"
+msgstr "Попередня"
+
+msgid "Next"
+msgstr "Наступна"
+
+msgid "Posts navigation"
+msgstr "Навігація записами"
+
+msgid "No articles have been published yet."
+msgstr "Поки що не опубліковано жодної статті."
+
+msgid "Homepage banner"
+msgstr "Банер головної сторінки"
+
+msgid "Homepage banner (below header)"
+msgstr "Банер головної сторінки (під шапкою)"
+
+msgid "Homepage and hero slider"
+msgstr "Головна сторінка та головний слайдер"
+
+msgid "The slider uses published posts that have a featured image. Add a featured image to a post to make it eligible."
+msgstr "Слайдер використовує опубліковані записи з головним зображенням. Додайте головне зображення до запису, щоб він потрапив у слайдер."
+
+msgid "Show featured-post slider on homepage"
+msgstr "Показувати слайдер рекомендованих записів на головній"
+
+msgid "Number of slides"
+msgstr "Кількість слайдів"
+
