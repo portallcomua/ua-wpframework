@@ -73,6 +73,9 @@
 	<?php endif; ?>
 
 	<?php do_action( 'uawpf_after_header' ); ?>
+	<?php if ( is_front_page() && is_active_sidebar( 'uaf-header-banner' ) ) : ?>
+		<section class="uaf-header-banner" aria-label="<?php esc_attr_e( 'Homepage banner', 'ua-wpframework' ); ?>"><div class="uaf-container"><?php dynamic_sidebar( 'uaf-header-banner' ); ?></div></section>
+	<?php endif; ?>
 	<?php if ( is_active_sidebar( 'uaf-breadcrumb' ) ) : ?>
 		<div class="uaf-position-breadcrumb">
 			<div class="uaf-container"><?php dynamic_sidebar( 'uaf-breadcrumb' ); ?></div>
