@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 if ( ! defined( 'UAF_VERSION' ) ) {
-	define( 'UAF_VERSION', '0.8.0-beta.2' );
+	define( 'UAF_VERSION', '0.8.0-beta.3' );
 }
 if ( ! defined( 'UAF_DIR' ) ) {
 	define( 'UAF_DIR', get_template_directory() );
