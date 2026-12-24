@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 if ( ! defined( 'UAF_VERSION' ) ) {
-	define( 'UAF_VERSION', '0.8.0-beta.1' );
+	define( 'UAF_VERSION', '0.8.0-beta.2' );
 }
 if ( ! defined( 'UAF_DIR' ) ) {
 	define( 'UAF_DIR', get_template_directory() );
@@ -63,6 +63,7 @@ function uaf_widgets_init() {
 	$sidebars = array(
 		'topbar-left' => __( 'Top bar — left', 'ua-wpframework' ),
 		'topbar-right' => __( 'Top bar — right', 'ua-wpframework' ),
+		'header-banner' => __( 'Homepage banner (below header)', 'ua-wpframework' ),
 		'breadcrumb' => __( 'Position below header', 'ua-wpframework' ),
 		'left' => __( 'Left sidebar', 'ua-wpframework' ),
 		'right' => __( 'Right sidebar', 'ua-wpframework' ),
