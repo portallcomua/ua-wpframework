@@ -289,3 +289,34 @@ button, .uaf-button, input[type="submit"], .button, .wp-element-button {
 
 /* Accessible foregrounds for framework controls, derived from the selected palette. */
 .uaf-button,.wp-block-button__link,button[type="submit"],input[type="submit"],.woocommerce a.button,.woocommerce button.button,.woocommerce input.button,.woocommerce #respond input#submit{color:var(--uaf-primary-contrast,#fff)}
+
+
+/* UA WP Framework 0.8 builder integration and responsive safety. */
+.uawpf-custom-header{position:relative}
+.uawpf-vb-zone{box-sizing:border-box;width:100%}
+.uawpf-vb-zone-header{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.uawpf-vb-zone-header>.uawpf-vb-element.container{flex:1 1 100%;max-width:var(--uaf-container,1200px);margin-inline:auto}
+.uawpf-vb-zone-header .uawpf-vb-navigation{flex:1 1 auto;min-width:0}
+.uawpf-vb-zone-header .uawpf-vb-menu{display:flex;align-items:center;gap:8px;list-style:none;margin:0;padding:0}
+.uawpf-vb-zone-header .uawpf-vb-menu>li{position:relative}
+.uawpf-vb-zone-header .uawpf-vb-menu a{display:block;padding:10px 12px}
+.uawpf-vb-zone-header .uawpf-vb-menu .sub-menu{display:none;position:absolute;z-index:1000;top:100%;left:0;min-width:220px;margin:0;padding:10px;list-style:none;background:var(--uaf-surface,#fff);box-shadow:var(--uaf-shadow,0 8px 24px rgba(0,0,0,.12))}
+.uawpf-vb-zone-header .uawpf-vb-menu li:hover>.sub-menu,.uawpf-vb-zone-header .uawpf-vb-menu li:focus-within>.sub-menu{display:block}
+.uawpf-vb-menu-toggle{display:none}
+.uawpf-vb-zone-footer{width:100%}
+.uawpf-vb-zone-footer .uawpf-vb-element{box-sizing:border-box}
+.uawpf-vb-element img{max-width:100%;height:auto}
+.uawpf-vb-element .uawpf-vb-button{display:inline-flex;align-items:center;justify-content:center;padding:10px 20px;background:var(--uaf-primary);color:var(--uaf-primary-contrast,#fff);border-radius:var(--uaf-radius,6px);text-decoration:none}
+.uawpf-vb-element.row{display:flex;flex-wrap:wrap;gap:16px}
+.uawpf-vb-element.column{min-width:0}
+@media(max-width:767px){
+ .uawpf-vb-zone-header{align-items:flex-start}
+ .uawpf-vb-menu-toggle{display:inline-flex;flex-direction:column;gap:4px;position:absolute;right:16px;top:12px;z-index:1002}
+ .uawpf-vb-menu-toggle span:not(.screen-reader-text){display:block;width:22px;height:2px;background:currentColor}
+ .uawpf-vb-zone-header .uawpf-vb-navigation{display:none;flex-basis:100%;width:100%}
+ .uawpf-vb-zone-header .uawpf-vb-navigation.is-open{display:block}
+ .uawpf-vb-zone-header .uawpf-vb-menu{display:block}
+ .uawpf-vb-zone-header .uawpf-vb-menu .sub-menu{position:static;box-shadow:none;padding-left:18px}
+ .uawpf-vb-element.row{display:block}
+ .uawpf-vb-element[class*=width-]{width:100%;flex-basis:100%}
+}

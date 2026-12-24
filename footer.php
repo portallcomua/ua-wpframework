@@ -13,6 +13,9 @@
 	<?php endif; ?>
 
 	<footer id="colophon" class="site-footer">
+		<?php if ( function_exists( 'uawpf_vb_has_zone' ) && uawpf_vb_has_zone( 'footer' ) ) : ?>
+			<?php uawpf_vb_render_zone( 'footer' ); ?>
+		<?php else : ?>
 		<?php
 		$columns = max( 1, min( 4, absint( get_theme_mod( 'uaf_footer_columns', 4 ) ) ) );
 		$has_footer_widgets = false;
@@ -46,6 +49,7 @@
 				?>
 			</div>
 		</div>
+		<?php endif; ?>
 	</footer>
 </div>
 <?php wp_footer(); ?>

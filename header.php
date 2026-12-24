@@ -26,6 +26,9 @@
 	<?php endif; ?>
 
 	<?php do_action( 'uawpf_before_header' ); ?>
+	<?php if ( function_exists( 'uawpf_vb_has_zone' ) && uawpf_vb_has_zone( 'header' ) ) : ?>
+		<header id="masthead" class="site-header uawpf-custom-header"><?php uawpf_vb_render_zone( 'header' ); ?></header>
+	<?php else : ?>
 	<?php $header_style = get_theme_mod( 'uaf_header_style', 'logo-left' ); ?>
 	<header id="masthead" class="site-header uaf-header-<?php echo esc_attr( $header_style ); ?>">
 		<div class="uaf-container header-inner">
@@ -67,6 +70,7 @@
 			</div>
 		</div>
 	</header>
+	<?php endif; ?>
 
 	<?php do_action( 'uawpf_after_header' ); ?>
 	<?php if ( is_active_sidebar( 'uaf-breadcrumb' ) ) : ?>
