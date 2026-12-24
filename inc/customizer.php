@@ -204,6 +204,48 @@ function uaf_customize_register( $wp_customize ) {
 	);
 
 	$wp_customize->add_section(
+		'uaf_homepage',
+		array(
+			'title'       => __( 'Homepage and hero slider', 'ua-wpframework' ),
+			'description' => __( 'The slider uses published posts that have a featured image. Add a featured image to a post to make it eligible.', 'ua-wpframework' ),
+			'panel'       => 'uaf_panel',
+		)
+	);
+
+	$wp_customize->add_setting(
+		'uaf_home_slider_enabled',
+		array(
+			'default'           => true,
+			'sanitize_callback' => 'uaf_sanitize_checkbox',
+		)
+	);
+	$wp_customize->add_control(
+		'uaf_home_slider_enabled',
+		array(
+			'label'   => __( 'Show featured-post slider on homepage', 'ua-wpframework' ),
+			'section' => 'uaf_homepage',
+			'type'    => 'checkbox',
+		)
+	);
+
+	$wp_customize->add_setting(
+		'uaf_home_slider_count',
+		array(
+			'default'           => 4,
+			'sanitize_callback' => 'absint',
+		)
+	);
+	$wp_customize->add_control(
+		'uaf_home_slider_count',
+		array(
+			'label'       => __( 'Number of slides', 'ua-wpframework' ),
+			'section'     => 'uaf_homepage',
+			'type'        => 'number',
+			'input_attrs' => array( 'min' => 2, 'max' => 6, 'step' => 1 ),
+		)
+	);
+
+	$wp_customize->add_section(
 		'uaf_layout_section',
 		array(
 			'title' => __( 'Page layout', 'ua-wpframework' ),
